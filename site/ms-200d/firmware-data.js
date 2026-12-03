@@ -1,6 +1,6 @@
 // MS-200D+ effect IDs and parameter identity imported from thammer/zoom-explorer (MIT),
 // zoom-effect-ids-full-names-ms200dp.ts. The target mask and RED CRUNCH DRIVE + BOOST ID
-// were confirmed from a real MS-200D+ USB export on firmware 1.00. DSP loads remain
+// were confirmed from real MS-200D+ USB exports, including firmware 1.30. DSP loads remain
 // unknown until verified on real hardware. IDs are matched to the official Effects List
 // order by category and name.
 const DSP_SCALE = 0.925;
