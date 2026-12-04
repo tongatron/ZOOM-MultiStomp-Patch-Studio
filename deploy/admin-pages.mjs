@@ -121,7 +121,7 @@ export function adminPage({ me, users, recipients = users, query = '', sort = 'c
     ${pageLink(Math.min(pageCount, pageNumber + 1), 'Next', pageNumber === pageCount ? 'disabled' : '')}
   </nav>` : '';
   const rows = users.map(u => `<tr>
-    <td data-label="Email"><a href="/admin/user/${esc(u.id)}">${esc(u.email)}</a> ${u.role === 'admin' ? '<span class="tag admin-role">admin</span>' : ''} ${u.email_verified_at ? '' : '<span class="tag" title="Email not confirmed">unconfirmed</span>'}</td>
+    <td data-label="Email"><a href="/admin/user/${esc(u.id)}">${esc(u.email)}</a> ${u.role === 'admin' ? '<span class="tag admin-role">admin</span>' : ''}</td>
     <td data-label="Name">${esc(u.name) || '<span class="muted">—</span>'}</td><td data-label="Signed up">${date(u.created_at)}</td>
     ${PEDALS.map(({ id, name }) => `<td data-label="${name}">${u[id]}</td>`).join('')}<td data-label="Last change">${dateTime(u.last_change)}</td>
     <td data-label="Actions">${u.id === me.id ? '<span class="muted">you</span>' : `<div class="acts">
