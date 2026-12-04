@@ -320,6 +320,13 @@
     out.set(bytes);
     return out;
   }
+  // Handy Guitar Lab exports include a leading BLANK slot. The MS-200D+ accepts
+  // the native two-effect layout without that slot; normalize only the copy
+  // that is sent to the pedal, while keeping the original upload untouched.
+  function forPedal(bytes) {
+    if (typeof ZPTC === 'undefined' || typeof ZPTC.forPedal !== 'function') return bytes;
+    return ZPTC.forPedal(bytes);
+  }
   const sameBytes = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
   async function readFresh(number) {
     const r = await PEDALMIDI.readMemory(number, info);
@@ -342,7 +349,15 @@
       writeStatus(message, 'danger');
       return false;
     }
-    const target = padded(bytes);
+    let pedalBytes;
+    try { pedalBytes = forPedal(bytes); }
+    catch (error) {
+      const message = `The patch could not be prepared for this pedal: ${error.message}`;
+      status('Patch preparation failed', 'danger');
+      writeStatus(message, 'danger');
+      return false;
+    }
+    const target = padded(pedalBytes);
     const oldName = current.patch.name || '(no name)';
     const backup = { id: `${Date.now()}-${number}`, at: new Date().toISOString(), target: number, memories: [{ n: number, data: toBase64(current.memory) }] };
     const backups = loadBackups();
@@ -363,7 +378,7 @@
     renderWrite();
     try {
       status(`Writing memory ${number}…`);
-      await PEDALMIDI.writeMemory(number, info, bytes);
+      await PEDALMIDI.writeMemory(number, info, pedalBytes);
       const back = await readFresh(number);
       const ok = back.crcOk && sameBytes(back.memory, target);
       if (!ok) {
@@ -373,7 +388,10 @@
         return false;
       }
       status(`Memory ${number} written and checked`, 'ok');
-      writeStatus(`Memory ${number} now matches the patch byte by byte.`, 'ok');
+      const changed = pedalBytes.length !== bytes.length || !sameBytes(pedalBytes, bytes);
+      writeStatus(changed
+        ? `Memory ${number} now matches the pedal-compatible patch byte by byte.`
+        : `Memory ${number} now matches the patch byte by byte.`, 'ok');
       return true;
     } catch (error) {
       status(`Writing failed: ${error.message}`, 'danger');

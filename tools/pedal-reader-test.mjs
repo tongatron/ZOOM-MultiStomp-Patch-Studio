@@ -24,6 +24,7 @@ const nativeDialogs = [];
 const test = async (name, fn) => { try { await fn(); passed++; console.log(`✓ ${name}`); } catch (error) { process.exitCode = 1; console.log(`✗ ${name}\n  ${error.message}`); } };
 try {
   const good = [...fs.readFileSync('patches/01base.zptc')];
+  const twoEffect = [...fs.readFileSync('patches/06FLIP.zptc')];
   for (const folder of ['ms-80ir', 'ms-200d']) {
     const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 800 } })).newPage();
     page.on('dialog', dialog => { nativeDialogs.push(`${dialog.type()}: ${dialog.message()}`); dialog.dismiss(); });
@@ -59,7 +60,7 @@ try {
     if (folder === 'ms-200d') {
       await test('ms-200d: a supplied .zptc can be written to one selected memory and read back identically', async () => {
         await page.locator('#rd-list .rd-row').first().click();
-        await page.locator('#rd-file').setInputFiles({ name: 'TEST-PATCH.zptc', mimeType: 'application/octet-stream', buffer: Buffer.from(good) });
+        await page.locator('#rd-file').setInputFiles({ name: 'TEST-TWO-EFFECTS.zptc', mimeType: 'application/octet-stream', buffer: Buffer.from(twoEffect) });
         await page.waitForFunction(() => document.querySelector('#rd-file-name').textContent.includes('TEST-PATCH.zptc'));
         assert.equal(await page.locator('#rd-write').isEnabled(), true);
         await page.click('#rd-write');
@@ -67,7 +68,7 @@ try {
         await page.waitForFunction(() => /written and checked/.test(document.querySelector('#rd-status').textContent), null, { timeout: 10000 });
         const sent = await page.evaluate(() => window.__sent);
         assert.ok(sent.some(m => m[0] === 0xf0 && m[1] === 0x52 && m[4] === 0x45), 'one write command');
-        assert.match(await page.locator('#rd-write-status').innerText(), /matches the patch byte by byte/);
+        assert.match(await page.locator('#rd-write-status').innerText(), /pedal-compatible patch byte by byte/);
       });
     } else {
       await test(`${folder}: no command that writes to the pedal was sent`, async () => {
