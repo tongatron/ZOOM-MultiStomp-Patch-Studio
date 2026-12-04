@@ -22,6 +22,11 @@ mv "$archive.tmp" "$archive"
 if [ -x "$RCLONE" ]; then
   if "$RCLONE" copyto "$archive" "${DRIVE_REMOTE%/}/$(basename "$archive")" --log-level ERROR; then
     echo "$(date '+%F %T') backup copied to $DRIVE_REMOTE"
+    if "$RCLONE" delete "$DRIVE_REMOTE" --min-age "${KEEP_DAYS}d" --include 'data-*.tar.gz' --log-level ERROR; then
+      echo "$(date '+%F %T') old Drive backups pruned after ${KEEP_DAYS} days"
+    else
+      echo "$(date '+%F %T') WARNING: Drive backup uploaded but old Drive backups could not be pruned" >&2
+    fi
   else
     echo "$(date '+%F %T') WARNING: local backup succeeded but Google Drive upload failed" >&2
   fi
