@@ -31,9 +31,11 @@ try {
     await page.addInitScript(mockMidi, { source: fakePedal.toString(), patches: [good, Array(848).fill(88)] });
     await page.goto(`http://localhost:${PORT}/${folder}/pedal-manager.html`);
     await test(`${folder}: the nav has Effects and Pedal manager, with the beta safety notice`, async () => {
-      assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), ['Effects', 'Pedal manager']);
+      assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), folder === 'ms-200d'
+        ? ['Effects', 'Patch builder Experimental', 'Pedal manager']
+        : ['Effects', 'Pedal manager']);
       assert.match(await page.locator('.rd-note').first().innerText(), /only reads|Experimental writing/);
-      assert.equal(await page.locator('.fs-beta').count(), 1);
+      assert.equal(await page.locator(folder === 'ms-200d' ? '.fs-fw' : '.fs-beta').count(), 1);
     });
     await page.click('#rd-connect');
     await page.waitForFunction(() => /memories read/.test(document.querySelector('#rd-status').textContent), null, { timeout: 60000 });
@@ -61,7 +63,7 @@ try {
       await test('ms-200d: a supplied .zptc can be written to one selected memory and read back identically', async () => {
         await page.locator('#rd-list .rd-row').first().click();
         await page.locator('#rd-file').setInputFiles({ name: 'TEST-TWO-EFFECTS.zptc', mimeType: 'application/octet-stream', buffer: Buffer.from(twoEffect) });
-        await page.waitForFunction(() => document.querySelector('#rd-file-name').textContent.includes('TEST-PATCH.zptc'));
+        await page.waitForFunction(() => document.querySelector('#rd-file-name').textContent.includes('TEST-TWO-EFFECTS.zptc'));
         assert.equal(await page.locator('#rd-write').isEnabled(), true);
         await page.click('#rd-write');
         await page.locator('dialog.account-dialog button[value="yes"]').click();
