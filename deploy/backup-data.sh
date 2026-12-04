@@ -8,6 +8,8 @@ DATA_DIR="${DATA_DIR:-/srv/apps/zoom-ms60b-data}"
 BACKUP_DIR="${BACKUP_DIR:-/srv/apps/zoom-ms60b-backups}"
 KEEP_DAYS="${KEEP_DAYS:-30}"
 NODE="${NODE:-node}"
+RCLONE="${RCLONE:-$HOME/bin/rclone}"
+DRIVE_REMOTE="${DRIVE_REMOTE:-gdrive:}"
 
 umask 077
 mkdir -p "$BACKUP_DIR"
@@ -17,6 +19,15 @@ trap 'rm -rf "$stage"' EXIT
 archive="$BACKUP_DIR/data-$(date +%F).tar.gz"
 tar -czf "$archive.tmp" -C "$stage" studio.db
 mv "$archive.tmp" "$archive"
+if [ -x "$RCLONE" ]; then
+  if "$RCLONE" copyto "$archive" "${DRIVE_REMOTE%/}/$(basename "$archive")" --log-level ERROR; then
+    echo "$(date '+%F %T') backup copied to $DRIVE_REMOTE"
+  else
+    echo "$(date '+%F %T') WARNING: local backup succeeded but Google Drive upload failed" >&2
+  fi
+else
+  echo "$(date '+%F %T') WARNING: local backup succeeded but rclone was not found at $RCLONE" >&2
+fi
 # sync-*.tar.gz: archives of the old anonymous sync data, from before the accounts
 find "$BACKUP_DIR" \( -name 'data-*.tar.gz' -o -name 'sync-*.tar.gz' \) -mtime +"$KEEP_DAYS" -delete
 echo "$(date '+%F %T') backup written to $archive"
