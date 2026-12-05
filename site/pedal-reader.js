@@ -357,7 +357,10 @@
       writeStatus(message, 'danger');
       return false;
     }
-    const target = padded(pedalBytes);
+    // The MS-200D+ can preserve old bytes after the PTCF file inside its fixed
+    // memory area. Validate the patch payload, not that unrelated padding.
+    padded(pedalBytes);
+    const target = pedalBytes;
     const oldName = current.patch.name || '(no name)';
     const backup = { id: `${Date.now()}-${number}`, at: new Date().toISOString(), target: number, memories: [{ n: number, data: toBase64(current.memory) }] };
     const backups = loadBackups();
@@ -380,7 +383,7 @@
       status(`Writing memory ${number}…`);
       await PEDALMIDI.writeMemory(number, info, pedalBytes);
       const back = await readFresh(number);
-      const ok = back.crcOk && sameBytes(back.memory, target);
+      const ok = back.crcOk && sameBytes(back.data, target);
       if (!ok) {
         const message = `Memory ${number} was read back but differs from what was sent. Restore its backup before trying anything else.`;
         status('Check the pedal', 'danger');

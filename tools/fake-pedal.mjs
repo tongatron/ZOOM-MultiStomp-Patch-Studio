@@ -6,7 +6,7 @@ export function fakePedalSource() {
   return `(${fakePedal.toString()})`;
 }
 
-export function fakePedal(patches, { device = 0x6e, version = '1.20', count = 100, bankSize = 10, volatilePadding = false } = {}) {
+export function fakePedal(patches, { device = 0x6e, version = '1.20', count = 100, bankSize = 10, volatilePadding = false, staleWriteTail = false } = {}) {
   const CRC = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc32 = b => (Array.from(b).reduce((c, x) => CRC[(c ^ x) & 0xff] ^ (c >>> 8), 0xffffffff) ^ 0xffffffff) >>> 0;
   const pack = data => { const out = []; for (let i = 0; i < data.length; i += 7) { const g = Array.from(data.slice(i, i + 7)); out.push(g.reduce((h, b, k) => h | ((b & 0x80) >> (k + 1)), 0), ...g.map(b => b & 0x7f)); } return out; };
@@ -49,7 +49,14 @@ export function fakePedal(patches, { device = 0x6e, version = '1.20', count = 10
       const tail = m.slice(m.length - 6, m.length - 1);
       const crc = ((tail[0] | tail[1] << 7 | tail[2] << 14 | tail[3] << 21 | (tail[4] & 0x0f) << 28) ^ 0xffffffff) >>> 0;
       if (length !== size || crc !== crc32(data)) return [0xf0, 0x52, 0x00, device, 0x00, 0x01, 0xf7];
-      memories.set(number, data);
+      if (staleWriteTail) {
+        const previous = memories.get(number) ?? patches[number % patches.length];
+        const stored = new Uint8Array(size);
+        stored.set(previous.slice(0, size));
+        const patchSize = data.length >= 8 ? new DataView(data.buffer, data.byteOffset, data.byteLength).getUint32(4, true) : data.length;
+        stored.set(data.slice(0, Math.min(patchSize, size)));
+        memories.set(number, stored);
+      } else memories.set(number, data);
       return [0xf0, 0x52, 0x00, device, 0x00, 0x00, 0xf7];
     }
     return null;

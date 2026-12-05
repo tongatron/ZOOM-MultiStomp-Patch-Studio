@@ -11,9 +11,9 @@ const PORT = 8110;
 const server = spawn('node', ['deploy/server.mjs'], { env: { ...process.env, PORT: String(PORT), DATA_DIR: fs.mkdtempSync('/tmp/pr-test-') }, stdio: 'ignore' });
 await new Promise(resolve => setTimeout(resolve, 1500));
 const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
-function mockMidi({ source, patches }) {
+function mockMidi({ source, patches, options = {} }) {
   localStorage.setItem('account-welcome', 'ignored');
-  const answer = eval(`(${source})`)(patches.map(p => new Uint8Array(p)), { device: 0x6e });
+  const answer = eval(`(${source})`)(patches.map(p => new Uint8Array(p)), { device: 0x6e, ...options });
   window.__sent = [];
   const input = { id: 'in', name: 'ZOOM MS Plus Series', open: async () => {}, onmidimessage: null };
   const output = { id: 'out', name: 'ZOOM MS Plus Series', open: async () => {}, send: message => { window.__sent.push([...message]); const r = answer(message); if (r) setTimeout(() => input.onmidimessage?.({ data: new Uint8Array(r) }), 0); } };
@@ -28,7 +28,7 @@ try {
   for (const folder of ['ms-80ir', 'ms-200d']) {
     const page = await (await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 800 } })).newPage();
     page.on('dialog', dialog => { nativeDialogs.push(`${dialog.type()}: ${dialog.message()}`); dialog.dismiss(); });
-    await page.addInitScript(mockMidi, { source: fakePedal.toString(), patches: [good, Array(848).fill(88)] });
+    await page.addInitScript(mockMidi, { source: fakePedal.toString(), patches: [good, Array(848).fill(88)], options: folder === 'ms-200d' ? { staleWriteTail: true } : {} });
     await page.goto(`http://localhost:${PORT}/${folder}/pedal-manager.html`);
     await test(`${folder}: the nav has Effects and Pedal manager, with the beta safety notice`, async () => {
       assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), folder === 'ms-200d'
