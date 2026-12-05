@@ -32,7 +32,7 @@ try {
     await page.goto(`http://localhost:${PORT}/${folder}/pedal-manager.html`);
     await test(`${folder}: the nav has Effects and Pedal manager, with the beta safety notice`, async () => {
       assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), folder === 'ms-200d'
-        ? ['Effects', 'Patch builder Experimental', 'Pedal manager']
+        ? ['Effects', 'Patch builder', 'Pedal manager']
         : ['Effects', 'Pedal manager']);
       assert.match(await page.locator('.rd-note').first().innerText(), /only reads|Experimental writing/);
       assert.equal(await page.locator(folder === 'ms-200d' ? '.fs-fw' : '.fs-beta').count(), 1);
