@@ -23,7 +23,7 @@ const STYLE = `<style>
   .admin-message select { height: 36px; }
   .admin-message textarea { min-height: 160px; resize: vertical; line-height: 1.5; }
   .admin-message .hint { display: block; margin: -10px 0 16px; color: var(--fg-muted); font-size: 12px; }
-  .admin-table { max-width: 100%; overflow: visible; }
+  .admin-table { max-width: 100%; overflow-x: auto; }
   .admin table { width: 100%; max-width: 100%; border-collapse: collapse; font-size: 13px; }
   .admin th, .admin td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border-muted); white-space: normal; overflow-wrap: anywhere; vertical-align: middle; }
   .admin th a { color: var(--fg-muted); }
@@ -37,7 +37,7 @@ const STYLE = `<style>
   .admin-accounts-table th:nth-child(6), .admin-accounts-table td:nth-child(6) { width: 6%; }
   .admin-accounts-table th:nth-child(7), .admin-accounts-table td:nth-child(7) { width: 10%; }
   .admin-accounts-table th:nth-child(8), .admin-accounts-table td:nth-child(8) { width: 16%; }
-  .admin .acts { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
+  .admin .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
   .admin .acts form { margin: 0; }
   .admin .btn { width: auto; }
   .admin .acts .btn { width: auto; white-space: nowrap; }
@@ -185,7 +185,7 @@ ${inboxSection}
     <input id="message-title" name="title" type="text" maxlength="160" value="${esc(message.title || '')}" required>
     <label for="message-objects">Objects</label>
     <textarea id="message-objects" name="objects" maxlength="10000" required>${esc(message.objects || '')}</textarea>
-    <span class="hint">The message appears in the recipient's interface on the next access. Paste complete http:// or https:// links to make them clickable.</span>
+  <span class="hint">The message appears in the recipient's interface on the next access. Emoji are supported. Paste complete http:// or https:// links to make them clickable.</span>
     <button class="btn btn-primary" type="submit">Send message</button>
   </form>
 </section>
