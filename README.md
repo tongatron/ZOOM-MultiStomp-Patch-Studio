@@ -164,7 +164,7 @@ Effects data and manual text © ZOOM CORPORATION. Manufacturer names are used on
 
 Special thanks to Keiichiro Araihara for his help with the Zoom MS-70CDR+ pedal.
 
-Special thanks to Mike for testing the MS-200D+ on firmware 1.30, including patch writing, read-back, audio, standalone effects and parameter editing.
+Special thanks to Mike Gloeckner for his help with the Zoom MS-200D+ Drive pedal.
 
 <div align="center">
 
