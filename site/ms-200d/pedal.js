@@ -4,7 +4,7 @@ const PEDAL = {
   id: 'ms200d',
   name: 'Zoom MS-200D+',
   amp: 'Line',
-  tested: false,
+  tested: true,
   builderExperimental: true,
   dspPending: true,
   targetMask: 0x00100000,

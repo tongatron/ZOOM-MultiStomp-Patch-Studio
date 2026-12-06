@@ -43,14 +43,14 @@
               <li><a href="../ms-60b/">MS-60B+ bass</a></li>
               <li><a href="../ms-50g/help.html">MS-50G+ guitar <span class="Label">Beta</span></a></li>
               <li><a href="../ms-70cdr/help.html">MS-70CDR+ spatial <span class="Label">Testing</span></a></li>
-              <li><a href="./" aria-current="true">MS-200D+ drive <span class="Label">Testing</span></a></li>
+              <li><a href="./" aria-current="true">MS-200D+ drive <span class="Label">Tested</span></a></li>
               <li><a href="../ms-80ir/help.html">MS-80IR+ amp <span class="Label">Beta</span></a></li>
               <li><a href="../ms-90lp/help.html">MS-90LP+ looper <span class="Label">Beta</span></a></li>
             </ul>
           </div>
           <a href="./">Effects</a>
           <a href="pedal-manager.html">Pedal manager</a>
-          <span class="Label Label--attention fs-fw">Testing on firmware 1.30</span>
+          <span class="Label Label--attention fs-fw">Tested on firmware 1.30</span>
           </nav>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
@@ -64,7 +64,7 @@
         <div class="Box-header"><h1 class="Box-title" id="doc-title">Help us test</h1></div>
         <div class="fs-pane-body" tabindex="0" aria-label="Help us test">
           <article class="markdown-body" id="doc">
-            <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. A real firmware 1.30 USB read has now confirmed the PTCF target mask, the two-effect limit and the native memory layout. The <a href="builder.html">Patch builder</a> enforces that documented limit; ZOOM does not document a percentage DSP meter for this pedal, and write behaviour still needs confirmation.</p>
+            <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. Real-pedal testing on firmware 1.30 confirmed patch writing, byte-by-byte read-back, audio from both effects together and separately, and parameter editing. The <a href="builder.html">Patch builder</a> enforces the documented two-effect limit; ZOOM does not document a percentage DSP meter for this pedal. More effect combinations and effect IDs are still welcome.</p>
             <p>The <a href="pedal-manager.html">Pedal manager</a> can read the memories over USB and keep raw backups in your browser. It now has an explicitly experimental write mode: it accepts one local <code>.zptc</code> file, writes one selected memory only, after a backup and a confirmation, then reads the memory back and compares it byte by byte. It never offers bulk writing.</p>
             <p>Nobody is expected to do everything, and any single check helps. If you have the pedal, write to us with the time you could give: we organise the checks together, according to the time you have.</p>
             <p><button class="btn btn-primary" type="button" id="contact-us" data-report="contact" data-intro="Tell us how much time you could give to the MS-200D+ tests: we organise them together, according to the time you have.">Contact us</button></p>

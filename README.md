@@ -40,7 +40,7 @@ Switch pedal from the menu at the top of every page: each one has its own addres
 | **MS-60B+** bass | [97 effects](https://zoommultistompstudio.tongatron.org/ms-60b/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-60b/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-60b/pedal-manager.html) | [Tone ideas](https://zoommultistompstudio.tongatron.org/ms-60b/tones.html) · [Guide](https://zoommultistompstudio.tongatron.org/ms-60b/guide.html) · [Technical notes](https://zoommultistompstudio.tongatron.org/ms-60b/technical-notes.html) | ✅ Tested on firmware 1.20 |
 | **MS-50G+** guitar | [127 effects](https://zoommultistompstudio.tongatron.org/ms-50g/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-50g/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-50g/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html) · [Help us test](https://zoommultistompstudio.tongatron.org/ms-50g/help.html) | 🧪 Beta, not tested on a pedal yet |
 | **MS-70CDR+** spatial | [149 effects](https://zoommultistompstudio.tongatron.org/ms-70cdr/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-70cdr/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-70cdr/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-70cdr/guide.html) · [Help us test](https://zoommultistompstudio.tongatron.org/ms-70cdr/help.html) | 🔬 Testing on a real pedal |
-| **MS-200D+** drive | [217 effects](https://zoommultistompstudio.tongatron.org/ms-200d/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html) (read-only) | [Guide](https://zoommultistompstudio.tongatron.org/ms-200d/guide.html) · [Help us test](https://zoommultistompstudio.tongatron.org/ms-200d/help.html) | 🧪 Beta |
+| **MS-200D+** drive | [217 effects](https://zoommultistompstudio.tongatron.org/ms-200d/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html) (read/write, one memory at a time) | [Guide](https://zoommultistompstudio.tongatron.org/ms-200d/guide.html) · [Resources](https://zoommultistompstudio.tongatron.org/ms-200d/resources.html) | ✅ Tested on firmware 1.30 |
 | **MS-80IR+** amp and IR | [41 effects](https://zoommultistompstudio.tongatron.org/ms-80ir/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-80ir/pedal-manager.html) (read-only) | [Guide](https://zoommultistompstudio.tongatron.org/ms-80ir/guide.html) · [Help us test](https://zoommultistompstudio.tongatron.org/ms-80ir/help.html) | 🧪 Beta |
 | **MS-90LP+** looper | [8 loop effects, 68 rhythms](https://zoommultistompstudio.tongatron.org/ms-90lp/) | [Loop tools](https://zoommultistompstudio.tongatron.org/ms-90lp/loop-tools.html) | — | [Guide](https://zoommultistompstudio.tongatron.org/ms-90lp/guide.html) · [Help us test](https://zoommultistompstudio.tongatron.org/ms-90lp/help.html) | 🧪 Beta |
 
@@ -108,7 +108,7 @@ Original MS patch payloads can be inspected with `npm run decode:legacy -- patch
 | **MS-60B+** bass | 97 | 11 bass amps | ✅ all 97 | Order, levels, low end, output; 12 styles | ✅ read and write | ✅ | ✅ firmware 1.20 |
 | **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | ✅ read and write (beta) | ✅ | ❌ not yet |
 | **MS-70CDR+** spatial | 149 | — | ✅ all 149 | Order of pitch, modulation, delay and reverb; levels, delay | ✅ read and write | ✅ | 🔬 in progress |
-| **MS-200D+** drive | 217 | — | ⏳ needs the effect IDs | — | 👁️ read-only | — | ❌ not yet |
+| **MS-200D+** drive | 217 | — | ⏳ effect IDs are partly known | — | ✅ read and write (one memory at a time) | — | ✅ firmware 1.30 |
 | **MS-80IR+** amp and IR | 41 | 23 | ⏳ not yet | — | 👁️ read-only | — | ❌ not yet |
 | **MS-90LP+** looper | 8 loop effects, 68 rhythms | — | no chain (it's a looper): Loop tools | — | — | — | ❌ not yet |
 
@@ -118,11 +118,11 @@ The paused development roadmap is in [`TODO.md`](TODO.md), including the evidenc
 
 ## 🙋 Help wanted
 
-Only the MS-60B+ has been fully tested on a real pedal. The other pages are built from the official ZOOM documentation, and a little of an owner's time would show what works and what needs fixing. Nobody is expected to do everything: each page lists the checks that would help, with the time each takes, and how to get in touch.
+The MS-60B+ and MS-200D+ have been tested on real pedals. The other pages are built from the official ZOOM documentation, and a little of an owner's time would show what works and what needs fixing. Nobody is expected to do everything: each page lists the checks that would help, with the time each takes, and how to get in touch.
 
 - 🎸 [Help us test the MS-50G+](https://zoommultistompstudio.tongatron.org/ms-50g/help.html): short tests with the pedal and Handy Guitar Lab on an iPhone or iPad.
 - 🌊 [Help us test the MS-70CDR+](https://zoommultistompstudio.tongatron.org/ms-70cdr/help.html): the Pedal manager on a free test memory, generated patches, six-effect chains and the processor percentage.
-- 🔥 [Help us test the MS-200D+](https://zoommultistompstudio.tongatron.org/ms-200d/help.html): a backup of every memory with the read-only Pedal manager, to find its effect IDs and how its patches are stored.
+- 🔥 [MS-200D+ test notes](https://zoommultistompstudio.tongatron.org/ms-200d/help.html): writing, read-back, audio and parameter editing were tested on firmware 1.30; more effect combinations and IDs are still welcome.
 - 🔊 [Help us test the MS-80IR+](https://zoommultistompstudio.tongatron.org/ms-80ir/help.html): the ID of the USER IR effect and how the three slots of a patch are stored.
 - 🔁 [Help us test the MS-90LP+](https://zoommultistompstudio.tongatron.org/ms-90lp/help.html): whether the pages are right, and what the pedal shows when it is connected to a computer.
 
@@ -154,7 +154,7 @@ No tracking cookies, no newsletter. Without an account your data never leaves th
 
 - 🇬🇧 The site is English-only.
 - 📜 Effect and parameter descriptions are copied **verbatim** from the official ZOOM Effects Lists.
-- 🎚️ MS-60B+ tested on firmware 1.20 · MS-70CDR+ tests under way · MS-50G+, MS-200D+, MS-80IR+ and MS-90LP+ not tested yet.
+- 🎚️ MS-60B+ tested on firmware 1.20 · MS-200D+ tested on firmware 1.30 · MS-70CDR+ tests under way · MS-50G+, MS-80IR+ and MS-90LP+ not tested yet.
 - 🔌 The Pedal manager needs Chrome or Edge on a computer (Web MIDI). The USB protocol is not documented by ZOOM: on pedals still in testing, write to a free memory and check the patch on the pedal.
 - 🧭 Effect order is convention: order advice is a tip or a warning, never an error.
 
@@ -163,6 +163,8 @@ No tracking cookies, no newsletter. Without an account your data never leaves th
 Effects data and manual text © ZOOM CORPORATION. Manufacturer names are used only to describe sonic character. This is an independent fan project, not affiliated with or endorsed by ZOOM. Effect tables and the USB protocol thanks to [zoom-zt2](https://github.com/mungewell/zoom-zt2).
 
 Special thanks to Keiichiro Araihara for his help with the Zoom MS-70CDR+ pedal.
+
+Special thanks to Mike for testing the MS-200D+ on firmware 1.30, including patch writing, read-back, audio, standalone effects and parameter editing.
 
 <div align="center">
 
