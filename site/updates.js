@@ -3,6 +3,12 @@
 (() => {
   const entries = [
     {
+      date: '2026-12-06',
+      kind: 'Release',
+      title: 'Version 1.2: clearer patches and tested MS-200D+ support',
+      objects: 'Version 1.2 adds patch favourites, search in My patches, clearer save status and pedal-memory link indicators. The Patch Builder and Pedal Manager now keep patch data, backups and memory links easier to inspect and recover. The MS-200D+ now has a complete two-effect Patch Builder and a USB Pedal Manager with one-memory-at-a-time writing, automatic backups and byte-by-byte read-back verification. Real-pedal testing on firmware 1.30 confirmed writing, read-back, audio from both effects together and separately, and parameter editing. Experimental Live mode and the MS-70CDR+ conversion tools remain clearly marked as beta or experimental.'
+    },
+    {
       date: '2026-11-23',
       kind: 'Compatibility',
       title: 'Trusted MS Plus protocol reference',
@@ -47,9 +53,9 @@
   ];
 
   window.SITE_UPDATES = Object.freeze({
-    version: '1.1',
-    pushedAt: '2026-12-04T18:05Z',
-    released: '2026-11-14',
+    version: '1.2',
+    pushedAt: '2026-12-06T12:00Z',
+    released: '2026-12-06',
     entries: Object.freeze(entries.map(entry => Object.freeze(entry))),
     latest: entries[0]
   });
