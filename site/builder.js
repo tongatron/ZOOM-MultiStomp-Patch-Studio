@@ -427,7 +427,17 @@ function load() {
 // ---- library ----------------------------------------------------------------------------------
 let storageOk = true;
 function readLibrary() {
-  try { const list = JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]'); return Array.isArray(list) ? list.map(normalizeLibraryEntry).filter(Boolean) : []; }
+  try {
+    const raw = JSON.parse(localStorage.getItem(LIBRARY_KEY) || '[]');
+    const list = Array.isArray(raw) ? raw.map(normalizeLibraryEntry).filter(Boolean) : [];
+    // The old MS-200D+ test example is no longer part of the builder.
+    if (PEDAL.id === 'ms200d' && list.some(entry => entry.name.trim().toUpperCase() === 'TEST DRIVE')) {
+      const cleaned = list.filter(entry => entry.name.trim().toUpperCase() !== 'TEST DRIVE');
+      localStorage.setItem(LIBRARY_KEY, JSON.stringify(cleaned));
+      return cleaned;
+    }
+    return list;
+  }
   catch { storageOk = false; return []; }
 }
 const readJson = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
