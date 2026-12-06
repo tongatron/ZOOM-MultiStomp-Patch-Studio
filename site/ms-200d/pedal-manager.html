@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package." />
+    <meta name="description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package. Experimental writing is clearly marked and protected by backups and read-back checks." />
     <link rel="canonical" href="https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZOOM MultiStomp Studio" />
     <meta property="og:title" content="ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio" />
-    <meta property="og:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package." />
+    <meta property="og:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package. Experimental writing is clearly marked and protected by backups and read-back checks." />
     <meta property="og:url" content="https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html" />
     <meta property="og:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -17,7 +17,7 @@
     <meta property="og:image:alt" content="ZOOM MultiStomp STUDIO: build patches, save presets, load to the pedal. A favorites list and the Patch Editor for the MS-60B+, MS-50G+ and MS-70CDR+, and effects lists for the MS-200D+, MS-80IR+ and MS-90LP+." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio" />
-    <meta name="twitter:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package." />
+    <meta name="twitter:description" content="Connect a ZOOM MS-200D+ in Chrome or Edge, read its memories and download a complete read-only test package. Experimental writing is clearly marked and protected by backups and read-back checks." />
     <meta name="twitter:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta name="theme-color" content="#0d1117" />
     <title>ZOOM MS-200D+ USB pedal manager: read patches and back them up | MultiStomp Studio</title>
@@ -53,7 +53,7 @@
           <a href="builder.html">Patch builder</a>
           <a href="pedal-manager.html" aria-current="page">Pedal manager</a>
           </nav>
-      <span class="Label Label--success fs-fw" title="Tested on firmware 1.30">Tested on firmware 1.30</span>
+          <span class="Label Label--success fs-fw" title="Tested on firmware 1.30">Tested on firmware 1.30</span>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
 
@@ -62,7 +62,7 @@
         <section class="Box rd-connect-box" aria-label="Connection">
           <img class="rd-pedal" src="../landing/pedal-ms200d.svg" alt="" width="488" height="564" />
           <div class="rd-connect">
-            <p class="rd-note">This manager reads the pedal and keeps local backups. It does not write to the pedal.</p>
+            <p class="rd-note">This beta reads by default. Experimental writing is limited to one selected memory, after a backup and confirmation, with a byte-by-byte read-back check.</p>
             <details class="rd-howto" id="rd-howto">
               <summary>How to connect</summary>
               <ol class="rd-steps">
@@ -112,6 +112,15 @@
       <section class="Box fs-pane rd-panel" aria-labelledby="rd-effects-title">
         <div class="Box-header"><h2 class="Box-title" id="rd-effects-title">Patch</h2></div>
         <div class="fs-pane-body rd-pane-body" tabindex="0" aria-label="Patch effects" id="rd-detail"></div>
+        <div class="rd-write-box" aria-labelledby="rd-write-title">
+          <h3 id="rd-write-title">Experimental write</h3>
+          <p class="rd-note">Choose a local <code>.zptc</code> file, select one readable memory, and write once. The page backs up the target first and reads it back byte by byte. There is no bulk write.</p>
+          <label class="btn btn-sm" for="rd-file">Choose a .zptc file</label>
+          <input type="file" id="rd-file" accept=".zptc,application/octet-stream" hidden />
+          <span class="rd-file-name" id="rd-file-name">No file chosen</span>
+          <button class="btn btn-sm btn-danger" type="button" id="rd-write" disabled>Write to selected memory</button>
+          <p class="rd-write-status" id="rd-write-status" role="status"></p>
+        </div>
         <section class="rd-library" aria-labelledby="rd-library-title">
           <div class="rd-library-head"><h3 id="rd-library-title">My patches <span class="Counter" id="rd-library-count">0</span></h3><a class="btn btn-sm" href="builder.html">Open builder</a></div>
           <p class="rd-note">Patches saved in this browser by the Patch builder.</p>
@@ -134,7 +143,7 @@
     <script src="../pedal-midi.js?v=zoom24-20261026"></script>
     <script src="../dialogs.js?v=dialogs2-20261104"></script>
     <script src="../zptc.js?v=zptc18-20261204"></script>
-    <script src="../pedal-reader.js?v=reader7-20261206"></script>
+    <script src="../pedal-reader.js?v=reader8-20261206"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
     <script src="../account.js?v=zoom63-20261120"></script>
     <script src="../report.js?v=report8-20261123"></script>

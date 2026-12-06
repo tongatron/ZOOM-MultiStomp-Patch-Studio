@@ -65,7 +65,7 @@
         <div class="fs-pane-body" tabindex="0" aria-label="Help us test">
           <article class="markdown-body" id="doc">
             <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. Real-pedal testing on firmware 1.30 confirmed patch writing, byte-by-byte read-back, audio from both effects together and separately, and parameter editing. The <a href="builder.html">Patch builder</a> enforces the documented two-effect limit; ZOOM does not document a percentage DSP meter for this pedal. More effect combinations and effect IDs are still welcome.</p>
-            <p>The <a href="pedal-manager.html">Pedal manager</a> reads the memories over USB and keeps raw backups in your browser. It does not write to the pedal.</p>
+            <p>The <a href="pedal-manager.html">Pedal manager</a> reads the memories over USB and keeps raw backups in your browser. Its experimental write mode can write one selected memory after a backup and confirmation, then checks the result byte by byte.</p>
             <p>Nobody is expected to do everything, and any single check helps. If you have the pedal, write to us with the time you could give: we organise the checks together, according to the time you have.</p>
             <p><button class="btn btn-primary" type="button" id="contact-us" data-report="contact" data-intro="Tell us how much time you could give to the MS-200D+ tests: we organise them together, according to the time you have.">Contact us</button></p>
             <p class="field-hint">The form asks for an email address so we can reply; the files come by email, as a reply.</p>
@@ -78,7 +78,7 @@
                   <tr><td><a href="#preparation">Preparation</a></td><td>The versions, and a backup of your patches</td><td>5 min</td><td>Versions</td></tr>
                   <tr><td><a href="#test-1">1. Read every memory</a></td><td>Whether reading over USB works, and the effects of the 250 memories, to match with the Patch Memory List</td><td>15 min</td><td>1 backup file (.json)</td></tr>
                   <tr><td><a href="#test-package">2. Download the test package</a></td><td>All readable patches, raw memory bytes, pedal information and the MIDI log in one archive</td><td>1 min</td><td>1 ZIP file</td></tr>
-                  <tr><td><a href="#test-2">3. Compare a patch on the pedal</a></td><td>Whether the readable patch matches what the pedal shows</td><td>10 min</td><td>Result and any difference</td></tr>
+                  <tr><td><a href="#test-2">3. Load a patch experimentally</a></td><td>Whether one backed-up or supplied patch can be written and read back unchanged</td><td>10 min</td><td>Result and MIDI log if it fails</td></tr>
                   <tr><td><a href="#test-3">4. Compare one parameter</a></td><td>Which raw bytes change when one pedal parameter changes</td><td>10 min per change</td><td>Before/after files and the value shown on the pedal</td></tr>
                   <tr><td><a href="#test-4">5. Create and compare patches</a></td><td>The IDs and order of effects changed on the pedal itself</td><td>10 min per patch</td><td>Before/after .zptc files and the pedal settings</td></tr>
                 </tbody>
@@ -92,8 +92,8 @@
               <li>A computer with Chrome or Edge (the Pedal manager uses Web MIDI).</li>
               <li>The firmware version of the pedal (the <a href="https://zoomcorp.com/manuals/ms-200dplus-en/" target="_blank" rel="noreferrer">manual</a> says how to see it).</li>
             </ul>
-            <p>The manager is read-only. Downloaded backups and test packages can be saved elsewhere, but no patch is sent back to the pedal.</p>
-            <p>Keep the Pedal manager and other MIDI applications closed while changing settings on the pedal, and use a data USB cable. The backup must remain available before trying anything else.</p>
+            <p>The experimental write mode accepts one local <code>.zptc</code> file, targets one readable memory, makes a backup first, asks for confirmation, writes once and performs a byte-for-byte read-back check. It does not offer bulk writing.</p>
+            <p>For every write test, use a memory you can sacrifice. Keep the Pedal manager and other MIDI applications closed while changing settings on the pedal, use a data USB cable, and stop if the pedal or the page reports an error. The backup must remain available before trying anything else.</p>
 
             <h2 id="test-1">Check 1: read every memory</h2>
             <p><b>About 15 minutes.</b> On a computer, close any other MIDI app, connect the pedal with the USB cable and open the <a href="pedal-manager.html">Pedal manager</a>.</p>
@@ -108,15 +108,15 @@
             <p><b>About 1 minute.</b> This is the preferred first test for a remote tester. After all memories have been read, press <b>Download test package (.zip)</b> in the <b>Backups</b> section. The package is created entirely in the browser and does not write to the pedal.</p>
             <p>The ZIP contains a manifest with the firmware and memory information, the readable <code>.zptc</code> files, the complete raw memory bytes, a short README and the MIDI log from the reading session. Send us the ZIP as one file. Do not rename or edit its contents.</p>
 
-            <h2 id="test-2">Check 3: compare a patch on the pedal</h2>
-            <p><b>About 10 minutes.</b> Use the pedal's own controls to compare a patch with the corresponding file read by the manager. The manager remains read-only.</p>
+            <h2 id="test-2">Check 3: load a patch experimentally</h2>
+            <p><b>About 10 minutes.</b> The experimental write mode is designed to test the USB write path, not to make the pedal generally editable.</p>
             <ol>
               <li>Read the memories and make a fresh backup of all of them.</li>
               <li>Select a sacrificial memory and confirm that its current name is present in the backup.</li>
-              <li>Select the corresponding memory in the manager and download its <code>.zptc</code> file.</li>
-              <li>Compare the effect names and parameters shown by the pedal with the file and report any difference.</li>
+              <li>Choose one supplied or previously downloaded <code>.zptc</code> file, review the source and target shown by the page, and confirm the single write.</li>
+              <li>Wait for the automatic read-back. The page must report an exact match; otherwise stop and restore the backup.</li>
             </ol>
-            <p>This is a read-only comparison test: no iPhone, iPad or Handy Guitar Lab is needed.</p>
+            <p>This is the complete patch-loading test: no iPhone, iPad or Handy Guitar Lab is needed.</p>
 
             <h2 id="test-3">Check 4: compare one parameter</h2>
             <p><b>About 10 minutes per change.</b> This check can also be done without Handy Guitar Lab, using the controls on the pedal itself.</p>
