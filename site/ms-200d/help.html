@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
+    <meta name="description" content="MS-200D+ test notes: real-pedal testing on firmware 1.30 confirmed patch writing, read-back, audio from both effects together and separately, and parameter editing." />
     <link rel="canonical" href="https://zoommultistompstudio.tongatron.org/ms-200d/help.html" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ZOOM MultiStomp Studio" />
-    <meta property="og:title" content="Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio" />
-    <meta property="og:description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
+    <meta property="og:title" content="ZOOM MS-200D+ test notes: firmware 1.30 | MultiStomp Studio" />
+    <meta property="og:description" content="MS-200D+ test notes: real-pedal testing on firmware 1.30 confirmed patch writing, read-back, audio from both effects together and separately, and parameter editing." />
     <meta property="og:url" content="https://zoommultistompstudio.tongatron.org/ms-200d/help.html" />
     <meta property="og:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
     <meta property="og:image:alt" content="ZOOM MultiStomp STUDIO: build patches, save presets, load to the pedal. A favorites list and the Patch Editor for the MS-60B+, MS-50G+ and MS-70CDR+, and effects lists for the MS-200D+, MS-80IR+ and MS-90LP+." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio" />
-    <meta name="twitter:description" content="Own a ZOOM MS-200D+ drive pedal? Help test its USB memories, backups, experimental patch loading and parameter differences. The beta Pedal manager never writes unless experimental writing is explicitly enabled." />
+    <meta name="twitter:title" content="ZOOM MS-200D+ test notes: firmware 1.30 | MultiStomp Studio" />
+    <meta name="twitter:description" content="MS-200D+ test notes: real-pedal testing on firmware 1.30 confirmed patch writing, read-back, audio from both effects together and separately, and parameter editing." />
     <meta name="twitter:image" content="https://zoommultistompstudio.tongatron.org/og-image.jpg" />
     <meta name="theme-color" content="#0d1117" />
-    <title>Help us test the ZOOM MS-200D+: short checks for owners of the pedal | MultiStomp Studio</title>
+    <title>ZOOM MS-200D+ test notes: firmware 1.30 | MultiStomp Studio</title>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="../manifest.webmanifest" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -61,16 +61,16 @@
         <div class="fs-pane-body"><ol id="toc"></ol></div>
       </nav>
       <section class="Box fs-pane fs-doc" aria-labelledby="doc-title">
-        <div class="Box-header"><h1 class="Box-title" id="doc-title">Help us test</h1></div>
-        <div class="fs-pane-body" tabindex="0" aria-label="Help us test">
+        <div class="Box-header"><h1 class="Box-title" id="doc-title">MS-200D+ test notes</h1></div>
+        <div class="fs-pane-body" tabindex="0" aria-label="MS-200D+ test notes">
           <article class="markdown-body" id="doc">
             <p>The MS-200D+ pages combine the official ZOOM Effects List, Patch Memory List and manual with effect IDs and parameter identity imported from the open-source <a href="https://github.com/thammer/zoom-explorer" target="_blank" rel="noreferrer">zoom-explorer</a> project. Real-pedal testing on firmware 1.30 confirmed patch writing, byte-by-byte read-back, audio from both effects together and separately, and parameter editing. The <a href="builder.html">Patch builder</a> enforces the documented two-effect limit; ZOOM does not document a percentage DSP meter for this pedal. More effect combinations and effect IDs are still welcome.</p>
-            <p>The <a href="pedal-manager.html">Pedal manager</a> reads the memories over USB and keeps raw backups in your browser. Its experimental write mode can write one selected memory after a backup and confirmation, then checks the result byte by byte.</p>
-            <p>Nobody is expected to do everything, and any single check helps. If you have the pedal, write to us with the time you could give: we organise the checks together, according to the time you have.</p>
+            <p>The <a href="pedal-manager.html">Pedal manager</a> reads the memories over USB and keeps raw backups in your browser. Its tested write path writes one selected memory after a backup and confirmation, then checks the result byte by byte. There is no bulk write.</p>
+            <p>The main test is complete. Further checks of additional effect combinations, effect IDs or future firmware versions are welcome.</p>
             <p><button class="btn btn-primary" type="button" id="contact-us" data-report="contact" data-intro="Tell us how much time you could give to the MS-200D+ tests: we organise them together, according to the time you have.">Contact us</button></p>
             <p class="field-hint">The form asks for an email address so we can reply; the files come by email, as a reply.</p>
 
-            <h2 id="at-a-glance">The checks we would need</h2>
+            <h2 id="at-a-glance">What was tested</h2>
             <div class="md-table">
               <table>
                 <thead><tr><th>Check</th><th>What it would tell us</th><th>Time (about)</th><th>What we would need back</th></tr></thead>
@@ -78,7 +78,7 @@
                   <tr><td><a href="#preparation">Preparation</a></td><td>The versions, and a backup of your patches</td><td>5 min</td><td>Versions</td></tr>
                   <tr><td><a href="#test-1">1. Read every memory</a></td><td>Whether reading over USB works, and the effects of the 250 memories, to match with the Patch Memory List</td><td>15 min</td><td>1 backup file (.json)</td></tr>
                   <tr><td><a href="#test-package">2. Download the test package</a></td><td>All readable patches, raw memory bytes, pedal information and the MIDI log in one archive</td><td>1 min</td><td>1 ZIP file</td></tr>
-                  <tr><td><a href="#test-2">3. Load a patch experimentally</a></td><td>Whether one backed-up or supplied patch can be written and read back unchanged</td><td>10 min</td><td>Result and MIDI log if it fails</td></tr>
+                  <tr><td><a href="#test-2">3. Write a patch</a></td><td>Whether one supplied patch can be written and read back unchanged</td><td>10 min</td><td>Confirmed on firmware 1.30</td></tr>
                   <tr><td><a href="#test-3">4. Compare one parameter</a></td><td>Which raw bytes change when one pedal parameter changes</td><td>10 min per change</td><td>Before/after files and the value shown on the pedal</td></tr>
                   <tr><td><a href="#test-4">5. Create and compare patches</a></td><td>The IDs and order of effects changed on the pedal itself</td><td>10 min per patch</td><td>Before/after .zptc files and the pedal settings</td></tr>
                 </tbody>
@@ -92,7 +92,7 @@
               <li>A computer with Chrome or Edge (the Pedal manager uses Web MIDI).</li>
               <li>The firmware version of the pedal (the <a href="https://zoomcorp.com/manuals/ms-200dplus-en/" target="_blank" rel="noreferrer">manual</a> says how to see it).</li>
             </ul>
-            <p>The experimental write mode accepts one local <code>.zptc</code> file, targets one readable memory, makes a backup first, asks for confirmation, writes once and performs a byte-for-byte read-back check. It does not offer bulk writing.</p>
+            <p>The tested write mode accepts one local <code>.zptc</code> file, targets one readable memory, makes a backup first, asks for confirmation, writes once and performs a byte-for-byte read-back check. It does not offer bulk writing.</p>
             <p>For every write test, use a memory you can sacrifice. Keep the Pedal manager and other MIDI applications closed while changing settings on the pedal, use a data USB cable, and stop if the pedal or the page reports an error. The backup must remain available before trying anything else.</p>
 
             <h2 id="test-1">Check 1: read every memory</h2>
@@ -108,8 +108,8 @@
             <p><b>About 1 minute.</b> This is the preferred first test for a remote tester. After all memories have been read, press <b>Download test package (.zip)</b> in the <b>Backups</b> section. The package is created entirely in the browser and does not write to the pedal.</p>
             <p>The ZIP contains a manifest with the firmware and memory information, the readable <code>.zptc</code> files, the complete raw memory bytes, a short README and the MIDI log from the reading session. Send us the ZIP as one file. Do not rename or edit its contents.</p>
 
-            <h2 id="test-2">Check 3: load a patch experimentally</h2>
-            <p><b>About 10 minutes.</b> The experimental write mode is designed to test the USB write path, not to make the pedal generally editable.</p>
+            <h2 id="test-2">Check 3: write a patch</h2>
+            <p><b>About 10 minutes.</b> The tested write mode writes one selected memory, with a backup and a byte-by-byte read-back check.</p>
             <ol>
               <li>Read the memories and make a fresh backup of all of them.</li>
               <li>Select a sacrificial memory and confirm that its current name is present in the backup.</li>
@@ -138,7 +138,7 @@
             <p>This gives us effect IDs and order information without Handy Guitar Lab. If the pedal shows a processing percentage, note it too, but it is optional.</p>
 
             <h2 id="results">What happens with the results</h2>
-            <p>The IDs, byte differences and hardware reports go into the effects data and codec of the site. The firmware 1.30 read confirms the target mask, the two-effect limit and the native memory layout; the remaining tests concern parameter encoding, patch loading and writing. Writing from the Pedal manager will remain experimental until a real-pedal test confirms backup, write, read-back and restore behavior.</p>
+            <p>The IDs, byte differences and hardware reports go into the effects data and codec of the site. Firmware 1.30 testing confirmed the target mask, the two-effect limit, the native memory layout, patch writing, read-back, audio from both effects together and separately, and parameter editing. Additional effect combinations and future firmware versions still need separate testing.</p>
           </article>
         </div>
       </section>
