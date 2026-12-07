@@ -416,6 +416,11 @@ function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (!saved) return;
+    // Remove the old MS-200D+ example from the current draft as well as from My patches.
+    if (PEDAL.id === 'ms200d' && typeof saved.name === 'string' && saved.name.trim().toUpperCase() === 'TEST DRIVE') {
+      localStorage.removeItem(STORAGE_KEY);
+      return;
+    }
     state.name = typeof saved.name === 'string' ? saved.name : '';
     state.effects = hydrate(saved);
     state.currentId = saved.currentId ?? null;
