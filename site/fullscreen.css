@@ -56,7 +56,7 @@ body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; 
 .fs-note p { flex: 1; min-width: 0; margin: 0; }
 .fs-note .btn { flex: none; white-space: nowrap; }
 .fs-note b { color: #f0c36a; }
-/* Beta bar of the pedals added from 2026-11 (written by tools/pedals.mjs): amber, with the Write to us button */
+/* Beta bar of the pedals added from 2026-11 (written by tools/pedals.mjs): amber, with the Write us button */
 .fs-note.fs-beta { background: rgba(210, 153, 34, .12); border-bottom-color: rgba(210, 153, 34, .45); }
 .fs-note.fs-beta b { color: #d29922; }
 .fs-editbar { flex: none; padding: 0 16px; }

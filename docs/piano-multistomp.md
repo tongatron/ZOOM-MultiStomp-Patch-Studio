@@ -41,7 +41,7 @@ Cartella `site/<pedale>/` come `site/ms-70cdr/`:
 - `effects-data.js` estratto con `tools/extract-effects-list.py` dal PDF ufficiale, testo alla lettera e controllato parola per parola; `firmware-data.js` da zoom-zt2.
 - `assets/effects/fx-NNN.png`: le immagini degli effetti, estratte dall'Effects List PDF come per l'MS-70CDR+ (la cartella `~/Downloads/zoom` contiene solo le 8 foto dei pedali, non le immagini degli effetti).
 - `advice-rules.js` con fonti per il tipo di strumento (regole minime: limiti del manuale come errori, ordine come tip); `node tools/advice-test.mjs` esteso.
-- Pagine: `index.html` (Effects), `builder.html`, `pedal-manager.html`, `guide.html`, `resources.html`, `help.html`. Niente Tone ideas.
+- Pagine: `index.html` (Effects), `builder.html`, `pedal-manager.html`, `guide.html`, `resources.html`. Le prove hardware sono nella guida. Niente Tone ideas.
 - `documentazione/<pedale>/`: copie dei PDF scaricati (Effects List, Patch list, manuale EN, supplementi).
 
 ### Funzioni beta
@@ -132,7 +132,7 @@ Proposta, primo passo del lavoro: un solo elenco `site/pedals.js` (id, nome, tip
 ## 13. ID firmware: cosa si trova (2026-11-17)
 
 - **MS-80IR+**: la lista di zoom-zt2 (`MS80IRPLUS.txt`) copre 40 effetti su 41 (manca solo IR) con ID e DSP %; la corrispondenza con la Effects List segue l'ordine dei gruppi (AMP 0x04…, TOOL 0x06…, DELAY 0x08…, STUDIO 0x0f…). Si possono riempire `site/ms-80ir/firmware-data.js` per quei 40; l'IR resta senza ID.
-- **MS-200D+, verifica del 2026-11-18**: gli ID non valgono da un pedale all'altro (`0x06000010` è NoiseGate sull'MS-200D+ e un effetto di modulazione sugli altri; `0x01000070` è EP Drive sull'MS-200D+ e ZNR o 160 COMP altrove), quindi non si possono prendere dagli altri pedali. La lista di zoom-zt2 viene dal catalogo dei download di Handy Guitar Lab (`zoom_fx_HGL`): 40 nomi su 73 coincidono con l'Effects List, ma gli effetti di fabbrica sembrano varianti di CMNDRV0–5, quindi dare quegli ID agli effetti di fabbrica con lo stesso nome resta un'ipotesi. `firmware-data.js` resta vuoto finché il backup delle memorie di fabbrica (prova 1 di `ms-200d/help.html`) non lo chiarisce.
+- **MS-200D+, verifica del 2026-11-18**: gli ID non valgono da un pedale all'altro (`0x06000010` è NoiseGate sull'MS-200D+ e un effetto di modulazione sugli altri; `0x01000070` è EP Drive sull'MS-200D+ e ZNR o 160 COMP altrove), quindi non si possono prendere dagli altri pedali. La lista di zoom-zt2 viene dal catalogo dei download di Handy Guitar Lab (`zoom_fx_HGL`): 40 nomi su 73 coincidono con l'Effects List, ma gli effetti di fabbrica sembrano varianti di CMNDRV0–5, quindi dare quegli ID agli effetti di fabbrica con lo stesso nome resta un'ipotesi. `firmware-data.js` resta vuoto finché il backup delle memorie di fabbrica non lo chiarisce.
 - **MS-200D+**: zoom-zt2 elenca solo 73 effetti su 217 (drive 0x01–0x04: 28 voci, che combaciano per nome con la Effects List; poi 0x05, 0x06, 0x1d). Il firmware ufficiale contiene solo i moduli comuni `CMNDRV0–5.ZD2` e `BLANK.ZD2`: gli altri effetti sembrano varianti parametrizzate di quei moduli, quindi gli ID non si ricavano dai dati disponibili. Serve un'esportazione `.zptc` di Handy Guitar Lab da un MS-200D+ reale (o da un tester).
 - Il Patch builder richiede anche regole di formato per pedale (targetMask, slot: MS-200D+ 2 effetti, 250 memorie, bit di routing parallelo nel byte 32 di PRM2; MS-80IR+ 1 amp + 1 ambience + 1 altro, 80 memorie): non verificabili senza hardware. Issue di riferimento in zoom-zt2: #95, #82, #114.
 
@@ -168,5 +168,5 @@ Stato: nessuna è iniziata. Ordine per ogni pedale: prima ciò che non richiede 
 ### Tutti i pedali nuovi
 
 - **Pedali di prima generazione** (MS-50G, MS-60B, MS-70CDR): ambito ancora da decidere; foto già in `/Users/tonga/Downloads/zoom`.
-- **Test con tester**: fatto (2026-11-18). `help.html` per MS-200D+, MS-80IR+ e MS-90LP+, con "Help us test" nella barra beta e nel box Help wanted della home. Per MS-200D+ e MS-80IR+ la prova principale è il backup di tutte le memorie con il Pedal manager in sola lettura, da confrontare con la Patch Memory List per trovare gli ID mancanti.
+- **Pagine per i tester (2026-11-18, poi rimosse)**: `help.html` per MS-200D+, MS-80IR+ e MS-90LP+, con "Help us test" nella barra beta e nel box Help wanted della home. Per MS-200D+ e MS-80IR+ la prova principale è il backup di tutte le memorie con il Pedal manager in sola lettura, da confrontare con la Patch Memory List per trovare gli ID mancanti.
 - **Test già noti**: risolti il 2026-11-18. «Download .zptc» fuori schermo a 800 × 640 (il campo R OUT nascosto non occupa più spazio) e «a local edit offers to update the linked pedal memory after reading the pedal» (il collegamento memoria ↔ My patches usa la patch salvata; Read again aspetta il pedale). `fullscreen-test` e `pedal-manager-test` passano tutti.

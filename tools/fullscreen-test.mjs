@@ -43,31 +43,27 @@ const PAGES = {
   'privacy.html': [['#toc a', 'contents'], ['#doc-title', 'title'], ['.fs-doc .fs-pane-body', 'document', 300]],
   'guide.html': [['.fs-guide', 'Guide button'], ['#toc a', 'contents'], ['#doc-title', 'title'], ['.fs-doc .fs-pane-body', 'document', 300]]
 };
-// The MS-50G+ has Effects, Patch builder, Pedal manager, Resources, the Guide and the help page for its testers (no Tone ideas)
+// The MS-50G+ has Effects, Patch builder, Pedal manager, Resources, the Guide (no Tone ideas)
 const PAGES_50G = {
   'ms-50g/index.html': PAGES['index.html'],
   'ms-50g/builder.html': PAGES['builder.html'].filter(([selector]) => !selector.includes('tones.html')),
   'ms-50g/pedal-manager.html': PAGES['pedal-manager.html'],
   'ms-50g/resources.html': PAGES['resources.html'],
-  'ms-50g/guide.html': PAGES['guide.html'],
-  'ms-50g/help.html': PAGES['guide.html']
+  'ms-50g/guide.html': PAGES['guide.html']
 };
-// The MS-70CDR+ has the shared Effects/Builder/Resources/Guide shell, its tester page and a USB Pedal manager.
+// The MS-70CDR+ has the shared Effects/Builder/Resources/Guide shell and a USB Pedal manager.
 const PAGES_70CDR = {
   'ms-70cdr/index.html': PAGES['index.html'],
   'ms-70cdr/builder.html': PAGES['builder.html'].filter(([selector]) => !selector.includes('tones.html')),
   'ms-70cdr/pedal-manager.html': PAGES['pedal-manager.html'],
   'ms-70cdr/resources.html': PAGES['resources.html'],
-  'ms-70cdr/guide.html': PAGES['guide.html'],
-  'ms-70cdr/help.html': PAGES['guide.html']
+  'ms-70cdr/guide.html': PAGES['guide.html']
 };
 // The read-only Pedal manager of the beta pedals MS-200D+ and MS-80IR+ (pedal-reader.js)
 const READER = [['#rd-connect', 'Connect'], ['#rd-pedal-title', 'On the pedal'], ['#rd-backups-title', 'Backups'], ['#rd-list', 'memory list', 120]];
 // The Loop tools of the MS-90LP+ (loop-tools.html, loop-tools.js): calculators and a song planner in a document pane
 const PAGES_BETA = { 'ms-200d/pedal-manager.html': READER, 'ms-80ir/pedal-manager.html': READER,
-  'ms-90lp/loop-tools.html': [['#toc a', 'contents'], ['#doc-title', 'title'], ['#len-tempo', 'tempo'], ['.fs-doc .fs-pane-body', 'document', 300]],
-  // the pages of checks for owners of the beta pedals, laid out like the Guide
-  'ms-200d/help.html': PAGES['guide.html'], 'ms-80ir/help.html': PAGES['guide.html'], 'ms-90lp/help.html': PAGES['guide.html'] };
+  'ms-90lp/loop-tools.html': [['#toc a', 'contents'], ['#doc-title', 'title'], ['#len-tempo', 'tempo'], ['.fs-doc .fs-pane-body', 'document', 300]] };
 const ALL_PAGES = { ...PAGES, ...PAGES_50G, ...PAGES_70CDR, ...PAGES_BETA };
 
 // Runs in the page: what is cut, off screen or too small
@@ -141,7 +137,7 @@ const addressOf = file => (BASS_FILES.test(file) ? `ms-60b/${file}` : file);
 const open = async (file, [width, height]) => {
   await page.setViewportSize({ width, height });
   await page.goto(`${base}/${addressOf(file)}`);
-  if (/(technical-notes|privacy|guide|help)\.html$/.test(file)) await page.waitForSelector('#toc a', { state: 'attached' });
+  if (/(technical-notes|privacy|guide)\.html$/.test(file)) await page.waitForSelector('#toc a', { state: 'attached' });
   await page.waitForSelector('.account-slot > *', { state: 'attached', timeout: 3000 }).catch(() => {}); // the Sign in button is part of the bar
   await page.waitForTimeout(150);
 };
@@ -319,16 +315,10 @@ try {
     assert.match(notices[1], /Page: \/ms-50g\/index\.html\n[\s\S]*Zoom MS-50G\+ · site updated /);
   });
 
-  await test('landing page: a Help us button leads to the MS-50G+ help page instead of steps, and Contact us writes to the Telegram bot', async () => {
+  await test('landing page: Contact us writes to the Telegram bot', async () => {
     await page.goto(`${base}/`);
     await page.locator('.gh-header .account-slot > *').waitFor();
-    const testers = page.locator('section[aria-labelledby="testers-title"]');
-    assert.equal(await testers.locator('ol, li').count(), 0, 'no list of steps to follow');
-    const help = testers.locator('a.btn');
-    assert.equal(await help.count(), 5, 'a help page for every pedal in test or in beta');
-    assert.deepEqual(await help.allTextContents(), ['MS-50G+', 'MS-70CDR+', 'MS-200D+', 'MS-80IR+', 'MS-90LP+'].map(name => `Help us test the ${name}`));
-    assert.deepEqual(await help.evaluateAll(links => links.map(a => new URL(a.href).pathname)), ['ms-50g', 'ms-70cdr', 'ms-200d', 'ms-80ir', 'ms-90lp'].map(folder => `/${folder}/help.html`));
-    for (const path of await help.evaluateAll(links => links.map(a => a.href))) assert.equal((await fetch(path)).status, 200, path);
+    assert.equal(await page.locator('a[href$="/help.html"]').count(), 0, 'retired tester pages are no longer linked');
     // Contact us: the form of report.js, an email address is needed
     const outbox = join(dataDir, 'telegram');
     const lastNotice = async () => { const all = (await readdir(outbox)).sort(); return readFile(join(outbox, all[all.length - 1]), 'utf8'); };
@@ -349,8 +339,6 @@ try {
     assert.match(await lastNotice(), /^Message from ZOOM MultiStomp Studio \(Contact us\)\nFrom: Ann <ann@example\.com> \(not signed in\)\n\nCan I help with the tests\?$/, 'only what was written: no page, no details');
     assert.equal(await dialog.locator('form').isVisible(), false, 'the form gives way to the confirmation');
     await dialog.getByRole('button', { name: 'Close' }).click();
-    await help.first().click();
-    await page.waitForURL(/\/ms-50g\/help\.html$/);
   });
 
   await test('the AMPG SVT MID-FREQ has no warning any more; the other amps with that scale still have one', async () => {
@@ -854,64 +842,41 @@ try {
     assert.equal(await page.locator('.fs-status a[href="../privacy.html"]').count(), 1, 'the privacy page is the one of the site');
   });
 
-  await test('MS-50G+: the "Help us test" button in the beta bar opens the help page, whose test patches open in the builder and which has Contact us (a form that writes to the Telegram bot) after its description', async () => {
-    for (const file of ['ms-50g/index.html', 'ms-50g/builder.html', 'ms-50g/guide.html', 'ms-50g/resources.html']) {
-      for (const size of SIZES) {
+  await test('MS-50G+: Beta banner, hardware checks and feedback', async () => {
+    for (const file of Object.keys(PAGES_50G)) {
+      for (const size of [[800, 640], ...SIZES]) {
         await open(file, size);
-        const button = page.locator('.fs-note > a.btn');
-        assert.equal(await button.textContent(), 'Help us test', `${file}: the button`);
-        assert.equal(await button.getAttribute('href'), 'help.html', file);
-        const place = await page.evaluate(() => {
-          const bar = document.querySelector('.fs-note').getBoundingClientRect();
-          const b = document.querySelector('.fs-note > a.btn').getBoundingClientRect();
-          const p = document.querySelector('.fs-note > p').getBoundingClientRect();
-          return { afterText: b.left >= p.right - 1, inside: b.top >= bar.top && b.bottom <= bar.bottom };
-        });
-        assert.ok(place.afterText && place.inside, `${file} ${size.join(' × ')}: the button sits in the bar, after the text ${JSON.stringify(place)}`);
+        const bar = page.locator('.fs-beta');
+        const button = bar.getByRole('button', { name: 'Write us', exact: true });
+        assert.equal(await bar.getByRole('link').count(), 0, file);
+        const bounds = await bar.boundingBox();
+        const action = await button.boundingBox();
+        assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
       }
     }
-    await open('ms-50g/resources.html', SIZES[1]);
-    await page.locator('.fs-note > a.btn').click();
-    await page.waitForURL(/\/ms-50g\/help\.html$/);
-
-    // the help page: the beta bar, Contact us after the description, one section per test with its time, the two test patches
-    await open('ms-50g/help.html', SIZES[1]);
-    assert.equal(await page.locator('.fs-note').count(), 1, 'the page keeps the beta bar');
-    assert.equal(await page.locator('#doc-title').textContent(), 'Help us test the MS-50G+');
-    for (const id of ['at-a-glance', 'what-it-takes', ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `test-${n}`)]) assert.equal(await page.locator(`#toc a[href="#${id}"]`).count(), 1, `contents: ${id}`);
-    for (let n = 1; n <= 8; n++) {
-      const first = await page.locator(`#test-${n} + p`).textContent();
-      assert.match(first, /^About \d+ minutes/, `test ${n} says how long it takes`);
+    await open('ms-50g/guide.html', SIZES[1]);
+    await page.locator('#toc a[href="#hardware-test"]').click();
+    assert.equal(await page.locator('#hardware-test').textContent(), 'MS-50G+ hardware test');
+    const downloads = page.locator('#doc a[download]');
+    assert.equal(await downloads.count(), 3);
+    for (const url of await downloads.evaluateAll(links => links.map(link => link.href))) {
+      assert.equal((await fetch(url)).status, 200, url);
     }
-    const glance = await page.locator('#at-a-glance + .md-table tbody tr').allInnerTexts();
-    assert.equal(glance.length, 9, 'the table has the setup and the 8 tests');
-    assert.ok(glance.every(row => /min/.test(row)), 'with a time for each');
-    const contact = page.locator('#doc #contact-us');
-    assert.equal(await contact.textContent(), 'Contact us');
-    assert.equal(await contact.getAttribute('data-report'), 'contact', 'it opens the form of report.js, not an email program');
-    assert.equal(await page.locator('#doc a[href^="mailto:"]').count(), 0, 'no email address on the page');
-    assert.equal(await page.locator('#doc .btn').count(), 2, 'Contact us and the tester checklist');
-    assert.equal(await page.locator('#doc a[download][href^="ms-50g-test-checklist.xlsx?v="]').count(), 1, 'the tester checklist download');
-    // Contact us comes right after the description (which says the tests are organised according to the time the person has), before the list of tests
-    assert.equal(await page.evaluate(() => {
-      const button = document.querySelector('#contact-us'), glance = document.querySelector('#at-a-glance');
-      const intro = [...document.querySelectorAll('#doc > p')].filter(p => glance.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_PRECEDING && !p.contains(button) && !p.matches('.field-hint')).map(p => p.textContent).join(' ');
-      return !!(button.compareDocumentPosition(glance) & Node.DOCUMENT_POSITION_FOLLOWING) && /organise the tests together, according to the time you have/.test(intro) && /we would need/.test(intro);
-    }), true, 'Contact us follows the description and comes before the tests');
-    assert.equal(await page.locator('#contact-us').getAttribute('data-template'), null, 'no message to start from');
-    // Contact us opens the form (empty, without technical details); an email address is needed; it reaches Telegram as a contact message
+    for (const folder of ['ms-50g', 'ms-70cdr', 'ms-200d', 'ms-80ir', 'ms-90lp']) {
+      assert.equal((await fetch(`${base}/${folder}/help.html`)).status, 404, folder);
+    }
     const outbox = join(dataDir, 'telegram');
     const lastNotice = async () => { const all = (await readdir(outbox)).sort(); return readFile(join(outbox, all[all.length - 1]), 'utf8'); };
     const before = (await readdir(outbox)).length;
-    await contact.click();
+    await page.getByRole('button', { name: 'Write us', exact: true }).click();
     const dialog = page.locator('dialog.report-dialog');
     assert.equal(await dialog.locator('#report-title').textContent(), 'Contact us');
-    assert.match(await dialog.locator('[data-intro]').textContent(), /how much time you could give to the MS-50G\+ tests/);
+    assert.match(await dialog.locator('[data-intro]').textContent(), /MS-50G\+ test.*firmware version/);
     assert.equal(await dialog.locator('[name="message"]').inputValue(), '', 'the message starts empty');
     assert.equal(await dialog.locator('.report-check').isVisible(), false, 'Contact us has no technical details');
     await dialog.getByRole('button', { name: 'Send', exact: true }).click();
     assert.match(await dialog.locator('.report-error').textContent(), /Write your message/);
-    await dialog.locator('[name="message"]').fill('I could give two hours.\nFirmware 1.10.');
+    await dialog.locator('[name="message"]').fill('TEST A loaded successfully.\nFirmware 1.10.');
     await dialog.getByRole('button', { name: 'Send', exact: true }).click();
     assert.match(await dialog.locator('.report-error').textContent(), /Add your email address/, 'Contact us needs an email address');
     assert.equal((await readdir(outbox)).length, before, 'nothing was sent yet');
@@ -919,28 +884,9 @@ try {
     await dialog.getByRole('button', { name: 'Send', exact: true }).click();
     await dialog.locator('.report-done').waitFor({ state: 'visible' });
     assert.match(await dialog.locator('[data-reply]').textContent(), /We will write to tester@example\.com/);
-    assert.equal(await page.locator('.fs-report').textContent(), 'Report a problem', 'the status bar button does not change for Contact us');
-    assert.match(await lastNotice(), /^Message from ZOOM MultiStomp Studio \(Contact us\)\nFrom: \(no name\) <tester@example\.com> \(not signed in\)\n\nI could give two hours\.\nFirmware 1\.10\.$/, 'only what was written: no page, no details');
+    assert.equal(await page.locator('.fs-report').textContent(), 'Contact me for bugs or anything', 'the status bar button keeps its label');
+    assert.match(await lastNotice(), /^Message from ZOOM MultiStomp Studio \(Contact us\)\nFrom: \(no name\) <tester@example\.com> \(not signed in\)\n\nTEST A loaded successfully\.\nFirmware 1\.10\.$/, 'only what was written: no page, no details');
     await dialog.getByRole('button', { name: 'Close' }).click();
-    // the same form serves the status bar button, with its own title, and nothing of the contact message
-    await page.locator('.fs-report').click();
-    assert.equal(await dialog.locator('#report-title').textContent(), 'Report a problem');
-    assert.equal(await dialog.locator('[name="message"]').inputValue(), '', 'the problem form starts empty');
-    assert.equal(await dialog.locator('.report-check').isVisible(), true, 'and keeps its technical details box');
-    await dialog.getByRole('button', { name: 'Cancel' }).click();
-    const claimed = (await page.locator('#doc').innerText()).match(/about (\d+\.\d)%/g).map(s => parseFloat(s.slice(6)));
-    assert.equal(claimed.length, 2, 'the DSP of TEST A and TEST C');
-    // The two generated test files are downloadable directly; the instructions do not require opening the builder.
-    const links = await page.locator('#doc a[href^="test-patches/TEST-"]').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), download: a.hasAttribute('download') })));
-    assert.deepEqual(links, [
-      { href: 'test-patches/TEST-A.zptc', download: true },
-      { href: 'test-patches/TEST-C.zptc', download: true }
-    ]);
-    // the amp and add-on lists come from the data
-    await open('ms-50g/help.html', SIZES[1]);
-    const text = await page.locator('#doc').innerText();
-    assert.match(text, /The 22 amp models: MS45OS DRIVE,/);
-    assert.match(text, /The 24 add-on effects: OPTICAL COMPRESSOR,/);
   });
 
   await test('under 800 × 640 px a notice says so, suggests a bigger screen or full screen, and says what the site does', async () => {

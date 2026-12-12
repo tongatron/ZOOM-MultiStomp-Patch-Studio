@@ -489,8 +489,8 @@ try {
     assert.equal(noReply.status, 400);
     assert.deepEqual(await noReply.json(), { error: 'Add your email address, so we can answer you.' });
     assert.equal((await report({ kind: 'contact', message: 'Two hours', email: 'nope' })).status, 400);
-    assert.equal(await delivered({ kind: 'contact', name: 'Ann', email: 'ann@example.com', message: 'Two hours', page: '/ms-50g/help.html' }),
-      'Message from ZOOM MultiStomp Studio (Contact us)\nFrom: Ann <ann@example.com> (not signed in)\nPage: /ms-50g/help.html\n\nTwo hours');
+    assert.equal(await delivered({ kind: 'contact', name: 'Ann', email: 'ann@example.com', message: 'Two hours', page: '/ms-50g/guide.html' }),
+      'Message from ZOOM MultiStomp Studio (Contact us)\nFrom: Ann <ann@example.com> (not signed in)\nPage: /ms-50g/guide.html\n\nTwo hours');
     assert.equal(await delivered({ kind: 'feedback', message: 'Pedal audition works for me.' }),
       'Beta feedback from ZOOM MultiStomp Studio\nFrom: (no name) (not signed in)\n\nPedal audition works for me.');
     assert.match(await delivered({ kind: 'anything else', message: 'Hi' }), /^Problem report from ZOOM MultiStomp Studio/, 'an unknown kind is a problem report');
