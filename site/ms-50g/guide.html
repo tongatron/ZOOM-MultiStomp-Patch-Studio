@@ -54,7 +54,7 @@
       </nav>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal" aria-current="page"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
-    <div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
+    <div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p><a class="btn btn-sm" href="guide.html#hardware-test">Help us</a><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
 
     <main class="fs-main fs-docs">
       <nav class="Box fs-pane fs-toc" aria-labelledby="toc-title">
@@ -69,15 +69,16 @@
 
             <p><b>Beta.</b> This section is built from the official MS-50G+ documentation and the same file format as the MS-60B+, but no generated patch has been checked on a real MS-50G+.</p>
 
-
             <h2 id="hardware-test">MS-50G+ hardware test</h2>
-            <p>Start by recording the firmware version (MENU → VERSION). Back up your memories and use a free slot for every write.</p>
+            <p>About 10 minutes. Note the pedal's firmware version (MENU → VERSION). Use a free memory you can overwrite.</p>
             <ol>
-              <li><b>Read memories over USB.</b> Open the <a href="pedal-manager.html">Pedal manager</a> in Chrome or Edge, connect the pedal and check that the memory names match the pedal. Download a backup before trying a write.</li>
-              <li><b>Load and play TEST A.</b> Download <a href="test-patches/TEST-A.zptc" download>TEST-A.zptc</a> and load it with the Pedal manager or <a href="#load-on-pedal">Handy Guitar Lab</a>. Check the order and values on the pedal: COMPRESSOR (SENSE 6, ATTCK FAST, TONE 5, VOL 50), MS1959 DRIVE (IN1 30, IN2 70, VOL 60, BASS 40, MID 55, TREBLE 65, PRESENCE 45), DELAY (TIME 350, MODE LONG, REPEAT 30, MIX 25). Play the patch and note any unexpected sound. If you used the Pedal manager, record its read-back result.</li>
-              <li><b>Check all six slots.</b> Load <a href="test-patches/TEST-C.zptc" download>TEST-C.zptc</a> in a free slot. Check that the pedal shows all six effects and ends with HALL REVERB.</li>
+              <li><b>Read the pedal.</b> Connect with a USB data cable, close Handy Guitar Lab and open the <a href="pedal-manager.html">Pedal manager</a> in Chrome or Edge. Click <b>Connect the pedal</b>, allow MIDI access and check that the memory names match.</li>
+              <li><b>Write one test patch.</b> Download <a href="test-patches/TEST-A.zptc" download>TEST-A.zptc</a>. Select the free memory and click <b>Send a .zptc file</b>. Check the destination before confirming the write. The manager backs up the old patch and reads the new one back. Note the result.</li>
+              <li><b>Check and play it.</b> On the pedal, open TEST A. Check that the effects appear in this order: COMPRESSOR (SENSE 6), MS1959 DRIVE (IN1 30), DELAY (TIME 350). Play a few notes and report any unexpected sound.</li>
             </ol>
-            <p>Use <b>Write us</b> in the Beta banner to report what worked, which loading method you used, and any differences or errors. For more checks, <a href="ms-50g-test-checklist.xlsx?v=20261103-1" download>download the tester checklist (.xlsx)</a>.</p>
+            <p>Use <b>Write us</b> to send the firmware version and the result of each step. If a step fails, stop and send the exact message shown on screen.</p>
+            <p>If USB access is unavailable, you can load TEST A using <a href="#load-on-pedal">Handy Guitar Lab</a> and report what you see and hear.</p>
+            <p><b>Optional follow-up.</b> Load <a href="test-patches/TEST-C.zptc" download>TEST-C.zptc</a> to check that all six effects appear and the last is HALL REVERB. The <a href="ms-50g-test-checklist.xlsx?v=20261103-1" download>tester checklist (.xlsx)</a> has further checks.</p>
 
             <h2 id="quick-start">Quick start</h2>
             <ol>
@@ -217,13 +218,13 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-12-12T00:50Z">Last update 12 December 2026 01:50 CET</time>
+      <time class="gh-updated" datetime="2026-12-12T00:56Z">Last update 12 December 2026 01:56 CET</time>
     </footer>
 
     <script src="pedal.js?v=pedal2-20261104"></script>
     <script src="../fullscreen.js?v=fs41-20261117"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
-    <script src="../account.js?v=zoom64-20261212"></script>
+    <script src="../account.js?v=zoom65-20261212"></script>
     <script src="../report.js?v=report9-20261206"></script>
     <script>
       FS.toc(document.getElementById('doc'), document.getElementById('toc'));

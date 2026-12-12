@@ -118,7 +118,7 @@ The paused development roadmap is in [`TODO.md`](TODO.md), including the evidenc
 
 ## 🧪 MS-50G+ beta feedback
 
-The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the hardware checks and downloadable test patches. Send feedback using **Write us** in the Beta banner.
+The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Open it from **Help us** in the MS-50G+ Beta banner. Send feedback using **Write us** in the Beta banner.
 
 ## 🔬 Under the hood: cracking `.zptc`
 

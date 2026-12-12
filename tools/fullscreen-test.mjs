@@ -847,16 +847,27 @@ try {
       for (const size of [[800, 640], ...SIZES]) {
         await open(file, size);
         const bar = page.locator('.fs-beta');
-        const button = bar.getByRole('button', { name: 'Write us', exact: true });
-        assert.equal(await bar.getByRole('link').count(), 0, file);
+        const help = bar.getByRole('link', { name: 'Help us', exact: true });
+        const write = bar.getByRole('button', { name: 'Write us', exact: true });
+        assert.equal(await help.getAttribute('href'), 'guide.html#hardware-test', file);
         const bounds = await bar.boundingBox();
-        const action = await button.boundingBox();
-        assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
+        for (const control of [help, write]) {
+          const action = await control.boundingBox();
+          assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
+        }
       }
     }
-    await open('ms-50g/guide.html', SIZES[1]);
-    await page.locator('#toc a[href="#hardware-test"]').click();
-    assert.equal(await page.locator('#hardware-test').textContent(), 'MS-50G+ hardware test');
+    await open('ms-50g/pedal-manager.html', SIZES[1]);
+    await page.locator('.fs-beta').getByRole('link', { name: 'Help us', exact: true }).click();
+    await page.waitForURL(/ms-50g\/guide\.html#hardware-test$/);
+    const heading = page.locator('#hardware-test');
+    await heading.waitFor({ state: 'visible' });
+    assert.equal(await heading.textContent(), 'MS-50G+ hardware test');
+    await page.waitForFunction(() => {
+      const heading = document.querySelector('#hardware-test').getBoundingClientRect();
+      const pane = document.querySelector('.fs-doc .fs-pane-body').getBoundingClientRect();
+      return heading.top >= pane.top - 1 && heading.bottom <= pane.bottom;
+    });
     const downloads = page.locator('#doc a[download]');
     assert.equal(await downloads.count(), 3);
     for (const url of await downloads.evaluateAll(links => links.map(link => link.href))) {

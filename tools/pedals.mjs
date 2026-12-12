@@ -39,7 +39,8 @@ function betaBar(pedal) {
   const intro = pedal.id === 'ms50g'
     ? "Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message."
     : `Tell us about your ${pedal.name}: what works and what does not.`;
-  return `<div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
+  const help = pedal.id === 'ms50g' ? '<a class="btn btn-sm" href="guide.html#hardware-test">Help us</a>' : '';
+  return `<div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p>${help}<button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
 }
 
 const targets = [
