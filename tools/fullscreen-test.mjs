@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -849,17 +849,13 @@ try {
         const bar = page.locator('.fs-beta');
         const help = bar.getByRole('link', { name: 'Help us', exact: true });
         const write = bar.getByRole('button', { name: 'Write us', exact: true });
-        assert.equal(await help.getAttribute('href'), 'guide.html#hardware-test', file);
+        assert.equal(await help.count(), 0, file);
         const bounds = await bar.boundingBox();
-        for (const control of [help, write]) {
-          const action = await control.boundingBox();
-          assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
-        }
+        const action = await write.boundingBox();
+        assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
       }
     }
-    await open('ms-50g/pedal-manager.html', SIZES[1]);
-    await page.locator('.fs-beta').getByRole('link', { name: 'Help us', exact: true }).click();
-    await page.waitForURL(/ms-50g\/guide\.html#hardware-test$/);
+    await open('ms-50g/guide.html#hardware-test', SIZES[1]);
     const heading = page.locator('#hardware-test');
     await heading.waitFor({ state: 'visible' });
     assert.equal(await heading.textContent(), 'MS-50G+ hardware test');
@@ -877,6 +873,7 @@ try {
       assert.equal((await fetch(`${base}/${folder}/help.html`)).status, 404, folder);
     }
     const outbox = join(dataDir, 'telegram');
+    await mkdir(outbox, { recursive: true });
     const lastNotice = async () => { const all = (await readdir(outbox)).sort(); return readFile(join(outbox, all[all.length - 1]), 'utf8'); };
     const before = (await readdir(outbox)).length;
     await page.getByRole('button', { name: 'Write us', exact: true }).click();
