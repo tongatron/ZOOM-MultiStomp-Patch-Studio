@@ -233,14 +233,14 @@ try {
     await page.waitForURL(/resources\.html$/);
   });
 
-  await test('the status bar: tongatron.org all the way to the left, then Source on GitHub, Privacy and Report a problem, and the update time on the right', async () => {
+  await test('the status bar: tongatron.org all the way to the left, then Source on GitHub, Privacy and the contact button, and the update time on the right', async () => {
     for (const file of Object.keys(ALL_PAGES)) {
       for (const size of SIZES) {
         await open(file, size);
         const labels = await page.locator('.fs-status > *').evaluateAll(els => els.map(el => el.textContent.trim().replace(/\s+/g, ' ')));
         // The status bar had a "Download .zptc" link for a while (d6ac8fc); it was removed on purpose in a3054ca.
         assert.equal(labels.length, 5, `${file}: ${labels.join(' | ')}`);
-        assert.deepEqual(labels.slice(0, 4), ['tongatron.org', 'Source on GitHub', 'Privacy', 'Report a problem'], file);
+        assert.deepEqual(labels.slice(0, 4), ['tongatron.org', 'Source on GitHub', 'Privacy', 'Contact me for bugs or anything'], file);
         assert.match(labels[4], /^Last update /, file);
         assert.equal(await page.locator('.fs-status').getByText('ZOOM CORPORATION').count(), 0, `${file}: the data note is not in the status bar`);
         const edges = await page.evaluate(() => [...document.querySelectorAll('.fs-status > *')].map(el => { const r = el.getBoundingClientRect(); return [r.left, r.right]; }));
@@ -794,11 +794,11 @@ try {
     await page.evaluate(() => localStorage.removeItem('ms90lp-song-plan'));
   });
 
-  await test('MS-50G+: the same layout with its own data, Pedal manager and the beta bar', async () => {
+  await test('MS-50G+: the same layout with its own data, Pedal manager and the testing bar', async () => {
     await open('ms-50g/index.html', SIZES[1]);
     assert.equal(await page.locator('.fs-menu-current').textContent(), 'MS-50G+ guitar');
     assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), ['Effects', 'Patch builder', 'Pedal manager']);
-    assert.match(await page.locator('.fs-note').textContent(), /^Beta — this pedal has not been tested/);
+    assert.match(await page.locator('.fs-note').textContent(), /^Testing in progress.*firmware 1\.40/);
     assert.equal(await page.locator('#result-count').textContent(), '127 effects');
     assert.equal(await page.evaluate(() => PEDAL.id), 'ms50g');
     assert.equal(await page.locator('.fx-thumb').first().getAttribute('src'), 'assets/effects/fx-000.png');
@@ -838,15 +838,15 @@ try {
     await page.locator('#doc a[href="resources.html"]').click();
     await page.waitForURL(/\/ms-50g\/resources\.html$/);
     assert.deepEqual(await page.locator('.resource a[aria-label^="Official manual"]').evaluateAll(links => links.map(a => a.href)), ['https://zoomcorp.com/manuals/ms-50gplus-en/', 'https://zoomcorp.com/manuals/ms-50gplus-it/']);
-    assert.match(await page.locator('.check-list').textContent(), /The whole format on an MS-50G\+/);
+    assert.match(await page.locator('.check-list').textContent(), /Writing patches on an MS-50G\+/);
     assert.equal(await page.locator('.fs-status a[href="../privacy.html"]').count(), 1, 'the privacy page is the one of the site');
   });
 
-  await test('MS-50G+: Beta banner, hardware checks and feedback', async () => {
+  await test('MS-50G+: Testing banner, hardware checks and feedback', async () => {
     for (const file of Object.keys(PAGES_50G)) {
       for (const size of [[800, 640], ...SIZES]) {
         await open(file, size);
-        const bar = page.locator('.fs-beta');
+        const bar = page.locator('.fs-testing');
         const help = bar.getByRole('link', { name: 'Help us', exact: true });
         const write = bar.getByRole('button', { name: 'Write us', exact: true });
         assert.equal(await help.count(), 0, file);

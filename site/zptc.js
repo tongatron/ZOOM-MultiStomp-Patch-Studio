@@ -278,7 +278,10 @@ const ZPTC = (() => {
       // (index from 0, the BLANK counts as an entry: the pedal wrote 5 for its last slot, 0 in patches nobody edited).
       // spec.selected is the position in the chain, from 1.
       if (spec._prm2Refresh) prm2[20] = 0;
-      entries.forEach((e, i) => { if (byId.get(e.id)?.category === 'BASS AMP') prm2[20] |= 1 << (i + 1); });
+      entries.forEach((e, i) => {
+        const category = byId.get(e.id)?.category;
+        if (category === 'BASS AMP' || (PEDAL_TARGET_MASK === 0x00040000 && category === 'PREAMP')) prm2[20] |= 1 << (i + 1);
+      });
       const first = entries.length - list.length; // 1 with the BLANK in front, 0 without
       const kept = prm2[10] >> 5;
       const selected = spec.selected ?? (spec._prm2Refresh && kept >= first && kept < first + list.length ? kept - first + 1 : 1);
@@ -287,7 +290,9 @@ const ZPTC = (() => {
     }
     if (spec.rightPositionRaw !== undefined && spec.rightPositionRaw !== null) writeBits(prm2, PRM2_RIGHT_POSITION_START, PRM2_RIGHT_POSITION_WIDTH, spec.rightPositionRaw);
 
-    const description = spec.description ? text(spec.description, (spec.description.length + 4) & ~3) : new Uint8Array(0);
+    // MS-50G+ firmware 1.40 exports use exact four-byte alignment, even for a full final word.
+    const padding = PEDAL_TARGET_MASK === 0x00040000 ? 3 : 4;
+    const description = spec.description ? text(spec.description, (spec.description.length + padding) & ~3) : new Uint8Array(0);
     const file = concat([
       text('PTCF', 4), u32le(0), u32le(spec._version ?? 2), u32le(entries.length),
       hex(spec._header ?? toHex(defaultHeader())),

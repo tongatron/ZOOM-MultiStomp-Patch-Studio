@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the pedal menu of every page, and the beta bar of the beta pedals, from site/pedals.js.
+// Writes the pedal menu of every page, and the status bar of the beta pedals, from site/pedals.js.
 //   node tools/pedals.mjs           rewrite the pages
 //   node tools/pedals.mjs --check   change nothing; fail if a page is out of date or another list of pedals disagrees
 //   --site <dir>                    work on another copy of site/ (for tests; the other lists are not checked)
@@ -22,7 +22,7 @@ const label = pedal => `${pedal.name} ${pedal.kind}`;
 const htmlPages = folder => existsSync(join(SITE, folder)) ? readdirSync(join(SITE, folder)).filter(f => f.endsWith('.html')) : [];
 const MENU = /([ \t]*)<ul class="fs-menu-list" id="pedal-menu" hidden>[\s\S]*?<\/ul>/;
 const CURRENT = /(<span class="fs-menu-current">)[^<]*(<\/span>)/;
-const BETA = /\n[ \t]*<div class="fs-note fs-beta"[^\n]*<\/div>/;
+const STATUS_BAR = /\n[ \t]*<div class="fs-note (?:fs-beta|fs-testing)"[^\n]*<\/div>/;
 
 // atRoot: the page is in site/ itself, not in a pedal folder
 function menu(indent, current, page, atRoot) {
@@ -35,11 +35,15 @@ function menu(indent, current, page, atRoot) {
   return `${indent}<ul class="fs-menu-list" id="pedal-menu" hidden>\n${items.map(item => `${indent}  ${item}`).join('\n')}\n${indent}</ul>`;
 }
 
-function betaBar(pedal) {
+function statusBar(pedal) {
   const intro = pedal.id === 'ms50g'
     ? "Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message."
     : `Tell us about your ${pedal.name}: what works and what does not.`;
-  return `<div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
+  const testing = pedal.status === 'Testing';
+  const notice = testing
+    ? '<b>Testing in progress.</b> USB reads and patch exports confirmed on firmware 1.40. Writes are still unverified.'
+    : '<b>Beta</b> — this pedal has not been tested on real hardware yet.';
+  return `<div class="fs-note ${testing ? 'fs-testing' : 'fs-beta'}" role="note"><p>${notice}</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
 }
 
 const targets = [
@@ -53,10 +57,10 @@ for (const { file, page, current, atRoot } of targets) {
   const before = readFileSync(file, 'utf8');
   if (!MENU.test(before)) continue; // old-address pages and the home page have no pedal menu
   let html = before.replace(MENU, (_, indent) => menu(indent, current, page, atRoot)).replace(CURRENT, `$1${esc(label(current))}$2`);
-  html = html.replace(BETA, '');
-  if (current.beta && !atRoot) html = html.replace(/(\n([ \t]*)<\/header>)/, (all, _, indent) => `${all}\n${indent}${betaBar(current)}`);
+  html = html.replace(STATUS_BAR, '');
+  if ((current.beta || (current.id === 'ms50g' && current.status === 'Testing')) && !atRoot) html = html.replace(/(\n([ \t]*)<\/header>)/, (all, _, indent) => `${all}\n${indent}${statusBar(current)}`);
   if (html === before) continue;
-  if (check) problems.push(`${relative(ROOT, file)}: pedal menu or beta bar out of date (run node tools/pedals.mjs)`);
+  if (check) problems.push(`${relative(ROOT, file)}: pedal menu or status bar out of date (run node tools/pedals.mjs)`);
   else { writeFileSync(file, html); written++; }
 }
 

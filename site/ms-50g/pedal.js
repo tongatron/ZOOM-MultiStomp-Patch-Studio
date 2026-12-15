@@ -4,8 +4,8 @@ const PEDAL = {
   name: 'Zoom MS-50G+',
   amp: 'Amp',
   tested: false,
-  targetMask: 0x00040000, // PTCF target bit from the reverse-engineered device map
-  targetEvidence: 'source',
+  targetMask: 0x00040000, // PTCF target bit confirmed in two firmware 1.40 exports
+  targetEvidence: 'hardware-export',
   maxEffects: 6,
   fxListUrl: 'https://zoomcorp.com/media/documents/E_MS-50Gplus_EffectsList.pdf',
   manualUrl: 'https://zoomcorp.com/manuals/ms-50gplus-en/',

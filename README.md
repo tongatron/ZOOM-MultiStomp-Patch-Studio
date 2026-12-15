@@ -38,7 +38,7 @@ Switch pedal from the menu at the top of every page: each one has its own addres
 | Pedal | Effects | Build | On the pedal (USB) | More | Status |
 |---|---|---|---|---|---|
 | **MS-60B+** bass | [97 effects](https://zoommultistompstudio.tongatron.org/ms-60b/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-60b/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-60b/pedal-manager.html) | [Tone ideas](https://zoommultistompstudio.tongatron.org/ms-60b/tones.html) · [Guide](https://zoommultistompstudio.tongatron.org/ms-60b/guide.html) · [Technical notes](https://zoommultistompstudio.tongatron.org/ms-60b/technical-notes.html) | ✅ Tested on firmware 1.20 |
-| **MS-50G+** guitar | [127 effects](https://zoommultistompstudio.tongatron.org/ms-50g/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-50g/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-50g/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html) | 🧪 Beta, not tested on a pedal yet |
+| **MS-50G+** guitar | [127 effects](https://zoommultistompstudio.tongatron.org/ms-50g/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-50g/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-50g/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html) | 🧪 Testing in progress on firmware 1.40 |
 | **MS-70CDR+** spatial | [149 effects](https://zoommultistompstudio.tongatron.org/ms-70cdr/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-70cdr/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-70cdr/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-70cdr/guide.html) | 🔬 Testing on a real pedal |
 | **MS-200D+** drive | [217 effects](https://zoommultistompstudio.tongatron.org/ms-200d/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html) (read/write, one memory at a time) | [Guide](https://zoommultistompstudio.tongatron.org/ms-200d/guide.html) · [Resources](https://zoommultistompstudio.tongatron.org/ms-200d/resources.html) | ✅ Tested on firmware 1.30 |
 | **MS-80IR+** amp and IR | [41 effects](https://zoommultistompstudio.tongatron.org/ms-80ir/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-80ir/pedal-manager.html) (read-only) | [Guide](https://zoommultistompstudio.tongatron.org/ms-80ir/guide.html) | 🧪 Beta |
@@ -106,7 +106,7 @@ Original MS patch payloads can be inspected with `npm run decode:legacy -- patch
 | Pedal | Effects | Amp models | Patch builder | Advice | Pedal manager | Account sync | Tested on the pedal |
 |---|---|---|---|---|---|---|---|
 | **MS-60B+** bass | 97 | 11 bass amps | ✅ all 97 | Order, levels, low end, output; 12 styles | ✅ read and write | ✅ | ✅ firmware 1.20 |
-| **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | ✅ read and write (beta) | ✅ | ❌ not yet |
+| **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | USB reads confirmed, writes under test | ✅ | ❌ not yet |
 | **MS-70CDR+** spatial | 149 | — | ✅ all 149 | Order of pitch, modulation, delay and reverb; levels, delay | ✅ read and write | ✅ | 🔬 in progress |
 | **MS-200D+** drive | 217 | — | ⏳ effect IDs are partly known | — | ✅ read and write (one memory at a time) | — | ✅ firmware 1.30 |
 | **MS-80IR+** amp and IR | 41 | 23 | ⏳ not yet | — | 👁️ read-only | — | ❌ not yet |
@@ -116,9 +116,9 @@ Every pedal keeps its pages and data in its own folder: `site/ms-60b/`, `site/ms
 
 The paused development roadmap is in [`TODO.md`](TODO.md), including the evidence still needed before enabling broader pedal support.
 
-## 🧪 MS-50G+ beta feedback
+## 🧪 MS-50G+ hardware testing
 
-The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Send feedback using **Write us** in the Beta banner.
+The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Send feedback using **Write us** in the Testing banner.
 
 ## 🔬 Under the hood: cracking `.zptc`
 
@@ -148,7 +148,7 @@ No tracking cookies, no newsletter. Without an account your data never leaves th
 
 - 🇬🇧 The site is English-only.
 - 📜 Effect and parameter descriptions are copied **verbatim** from the official ZOOM Effects Lists.
-- 🎚️ MS-60B+ tested on firmware 1.20 · MS-200D+ tested on firmware 1.30 · MS-70CDR+ tests under way · MS-50G+, MS-80IR+ and MS-90LP+ not tested yet.
+- 🎚️ MS-60B+ tested on firmware 1.20 · MS-200D+ tested on firmware 1.30 · MS-50G+ and MS-70CDR+ tests under way · MS-80IR+ and MS-90LP+ not tested yet.
 - 🔌 The Pedal manager needs Chrome or Edge on a computer (Web MIDI). The USB protocol is not documented by ZOOM: on pedals still in testing, write to a free memory and check the patch on the pedal.
 - 🧭 Effect order is convention: order advice is a tip or a warning, never an error.
 

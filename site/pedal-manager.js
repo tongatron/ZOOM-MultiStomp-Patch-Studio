@@ -350,7 +350,7 @@
       </div>` : ''}
       ${isSelected && m.state === 'ok' ? `<div class="usb-mem-detail">
         ${m.crcOk ? '' : `<p class="usb-warn">The pedal sent this memory with a checksum mismatch: it is shown, but it cannot be renamed, moved or replaced until it is read correctly.</p><div class="usb-row"><button class="btn btn-sm btn-warning usb-read-again" data-act="reread" ${connected && !busy ? '' : 'disabled'}>Read again</button></div>`}
-        ${hasRout ? `<p class="field-hint"><b>R OUT POSITION</b>: ${escapeHtml(rOutLabel || `raw ${d.rightPositionRaw}`)} <span class="muted">(raw ${d.rightPositionRaw})</span>.</p>` : ''}
+        ${hasRout ? `<p class="field-hint"><b>R OUT POSITION</b>: ${escapeHtml(rOutLabel || `raw ${d.rightPositionRaw}`)}${rOutLabel ? ` <span class="muted">(raw ${d.rightPositionRaw})</span>` : ''}.</p>` : ''}
         ${linked?.error ? `<p class="usb-warn">This linked patch cannot be synchronized: ${escapeHtml(linked.error)}</p>` : linked ? `<p class="usb-warn">${linked.direction === 'local-to-pedal' ? `My patch changed since it was last linked to memory ${n}.` : `This memory changed since it was last linked to <b>${escapeHtml(linked.entry.name)}</b>.`}</p><div class="usb-row"><button class="btn btn-sm btn-primary" data-act="sync">${linked.direction === 'local-to-pedal' ? 'Update pedal memory' : 'Review changes'}</button></div>` : ''}
         ${chainCards(d)}
         ${patchSyncHtml(pair)}

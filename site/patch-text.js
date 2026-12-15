@@ -14,13 +14,15 @@ const PATCHTEXT = (() => {
 
   function format(patch) {
     const effects = (patch.effects || []).filter(effect => EFFECTS_DATA[effect.index]);
+    const raw = rightPositionRaw(patch);
+    const position = ZPTC.rightPositionLabel(raw, effects.length);
     const lines = [
       `${PEDAL.name} — Patch`,
       `Name: ${clean(patch.name) || '(untitled)'}`,
       patch.updatedAt ? `Modified: ${date(patch.updatedAt)}` : '',
       patch.output ? `Output: ${patch.output === 'amp' ? 'amp' : 'mixer'}` : '',
-      rightPositionRaw(patch) !== null && rightPositionRaw(patch) !== 0
-        ? `R OUT POSITION: ${ZPTC.rightPositionLabel(rightPositionRaw(patch), effects.length) || `raw ${rightPositionRaw(patch)}`} (raw ${rightPositionRaw(patch)})`
+      raw !== null && raw !== 0
+        ? `R OUT POSITION: ${position ? `${position} (raw ${raw})` : `raw ${raw}`}`
         : '',
       '',
       `Effects used (${effects.length})`,

@@ -41,7 +41,7 @@
             <button class="fs-menu-button" type="button" aria-expanded="false" aria-controls="pedal-menu" title="Change pedal"><span class="sr-only">Pedal: </span><span class="fs-menu-current">MS-50G+ guitar</span> <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12.78 6.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 7.28a.75.75 0 0 1 1.06-1.06L8 9.94l3.72-3.72a.75.75 0 0 1 1.06 0Z"/></svg></button>
             <ul class="fs-menu-list" id="pedal-menu" hidden>
               <li><a href="../ms-60b/resources.html">MS-60B+ bass</a></li>
-              <li><a href="./" aria-current="true">MS-50G+ guitar <span class="Label">Beta</span></a></li>
+              <li><a href="./" aria-current="true">MS-50G+ guitar <span class="Label">Testing</span></a></li>
               <li><a href="../ms-70cdr/resources.html">MS-70CDR+ spatial <span class="Label">Testing</span></a></li>
               <li><a href="../ms-200d/resources.html">MS-200D+ drive</a></li>
               <li><a href="../ms-80ir/resources.html">MS-80IR+ amp <span class="Label">Beta</span></a></li>
@@ -54,7 +54,7 @@
       </nav>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
-    <div class="fs-note fs-beta" role="note"><p><b>Beta</b> — this pedal has not been tested on real hardware yet.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
+    <div class="fs-note fs-testing" role="note"><p><b>Testing in progress.</b> USB reads and patch exports confirmed on firmware 1.40. Writes are still unverified.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
 
     <main class="fs-main fs-resources">
       <div class="fs-col fs-pane">
@@ -95,7 +95,7 @@
           </ul>
           <section class="Box resource-section" aria-labelledby="format-title">
             <div class="Box-header"><h2 class="Box-title" id="format-title">About the patch files</h2></div>
-            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. Not tested on an MS-50G+ yet: the format is assumed to match the MS-60B+. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
+            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. Two exports from firmware 1.40 confirm the MS-50G+ target and effect order. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
           </section>
         </div>
       </div>
@@ -104,7 +104,7 @@
               <div class="fs-pane-body" tabindex="0" aria-label="Still to check">
       <div class="resource-check">
                 <ul class="check-list">
-                  <li><b>The whole format on an MS-50G+</b>: no generated patch has been imported on a real MS-50G+ yet. The structure and the encodings come from the MS-60B+.</li>
+                  <li><b>Writing patches on an MS-50G+</b>: no generated patch has been imported on a real MS-50G+ yet. The structure and the encodings come from the MS-60B+.</li>
                   <li><b>Handy Guitar Lab add-ons</b>: the 24 add-on effects have no known effect ID, so the builder cannot use them.</li>
                   <li><b>PRM2 block</b>: only partly decoded on the MS-60B+; the rest of the patch data is copied from a reference export.</li>
                 </ul>
@@ -123,17 +123,17 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-12-13T18:35Z">Last update 13 December 2026 19:35 CET</time>
+      <time class="gh-updated" datetime="2026-12-15T15:04Z">Last update 15 December 2026 16:04 CET</time>
     </footer>
 
-    <script src="pedal.js?v=pedal2-20261104"></script>
+    <script src="pedal.js?v=20261215-1"></script>
     <script src="../fullscreen.js?v=fs41-20261117"></script>
     <script src="effects-data.js?v=fx2-20261104"></script>
     <script src="firmware-data.js?v=zoom24-20261026"></script>
-    <script src="../zptc.js?v=zoom48-20261117"></script>
+    <script src="../zptc.js?v=20261215-1"></script>
     <script src="../to-check.js?v=zoom45-20261027"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
-    <script src="../account.js?v=zoom66-20261213"></script>
+    <script src="../account.js?v=20261215-1"></script>
     <script src="../report.js?v=report9-20261206"></script>
     <script src="../pwa.js?v=zoom29-20261114"></script>
   </body>
