@@ -8,7 +8,12 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { chromium } from 'playwright';
+
+const release = runInNewContext(await readFile(new URL('../site/updates.js', import.meta.url), 'utf8') +
+  '\nwindow.SITE_UPDATES', { window: {} });
+assert.match(release.version, /^\d+\.\d+(?:\.\d+)?$/);
 
 const port = 18197;
 const base = `http://127.0.0.1:${port}`;
@@ -251,7 +256,7 @@ try {
 
   await test('beta features are under the account, off by default, and independently persistent', async () => {
     await page.click('.account-button');
-    assert.equal(await page.locator('.account-version').innerText(), 'v. 1.1');
+    assert.equal(await page.locator('.account-version').innerText(), `v. ${release.version}`);
     assert.equal(await page.locator('[data-beta="audition"]').isChecked(), false);
     assert.equal(await page.locator('[data-beta="live"]').isChecked(), false);
     assert.equal(await page.locator('#audition-mode').isHidden(), true);

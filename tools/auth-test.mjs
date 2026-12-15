@@ -261,9 +261,9 @@ try {
     assert.match(page, /admin-accounts-table/);
     assert.doesNotMatch(page, /Desktop app downloads/, 'the desktop app was removed');
     assert.match(page, /data-label="Email"/);
-    assert.match(page, /overflow: visible/);
+    assert.match(page, /\.admin-table\s*\{[^}]*overflow-x:\s*auto\b/, 'wide tables can scroll horizontally');
     assert.doesNotMatch(page, /Last sign-in/, 'the users table does not show last sign-in');
-    assert.match(page, /\.admin \.acts \{ display: flex; flex-wrap: nowrap;/, 'account actions stay on one row');
+    assert.match(page, /\.admin \.acts\s*\{[^}]*flex-wrap:\s*wrap\b/, 'account actions can wrap on narrow screens');
     assert.match(page, /popovertarget="delete-confirm-[a-f0-9]{32}"/, 'delete opens a confirmation popup');
     assert.match(page, /<form method="post" action="\/admin\/delete"><input type="hidden" name="id" value="[a-f0-9]{32}"><button class="btn btn-danger" type="submit">Delete the account<\/button><\/form>/, 'popup confirms by POST');
     assert.doesNotMatch(page, /Sign out everywhere|Download data|Make admin/, 'the account table exposes only the necessary actions');
