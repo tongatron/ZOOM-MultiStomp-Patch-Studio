@@ -65,8 +65,19 @@ const MIGRATIONS = [
    );
    CREATE INDEX desktop_downloads_time ON desktop_downloads (downloaded_at DESC);`,
   // The desktop app was removed (2026-11-20): its download log goes too
-  `DROP TABLE IF EXISTS desktop_downloads;`
+  `DROP TABLE IF EXISTS desktop_downloads;`,
+  // Activity of each account, one row per day (UTC): page loads while signed in, syncs, and patches or docs the
+  // syncs changed. Only counters, no pages or addresses; rows older than ACTIVITY_DAYS are removed.
+  `CREATE TABLE activity (
+     user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     day TEXT NOT NULL,
+     visits INTEGER NOT NULL DEFAULT 0, syncs INTEGER NOT NULL DEFAULT 0, changes INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (user_id, day)
+   );
+   CREATE INDEX activity_day ON activity (day);`
 ];
+
+export const ACTIVITY_DAYS = 90;
 
 export function openDb(file) {
   if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true });
@@ -125,8 +136,13 @@ function accounts(db) {
     findToken: q('SELECT * FROM tokens WHERE hash = ? AND purpose = ? AND used_at IS NULL AND expires_at > ?'),
     useToken: q('UPDATE tokens SET used_at = ? WHERE hash = ?'),
     dropTokens: q('DELETE FROM tokens WHERE user_id = ? AND purpose = ?'),
-    purgeTokens: q('DELETE FROM tokens WHERE expires_at <= ? OR used_at IS NOT NULL')
+    purgeTokens: q('DELETE FROM tokens WHERE expires_at <= ? OR used_at IS NOT NULL'),
+    noteActivity: q(`INSERT INTO activity (user_id, day, visits, syncs, changes) VALUES (:id, :day, :visits, :syncs, :changes)
+                     ON CONFLICT (user_id, day) DO UPDATE SET visits = visits + excluded.visits, syncs = syncs + excluded.syncs, changes = changes + excluded.changes`),
+    purgeActivity: q('DELETE FROM activity WHERE day < ?')
   };
+  const today = () => now().slice(0, 10);
+  let purgedOn = '';
   return {
     db,
     meta: key => s.getMeta.get(key)?.value ?? null,
@@ -167,6 +183,12 @@ function accounts(db) {
     },
     dropTokens: (userId, purpose) => s.dropTokens.run(userId, purpose),
     purgeTokens: () => s.purgeTokens.run(Date.now()),
+    // Adds to today's counters of an account; once a day it also drops the rows older than ACTIVITY_DAYS.
+    noteActivity: (id, { visits = 0, syncs = 0, changes = 0 } = {}) => {
+      const day = today();
+      if (purgedOn !== day) { purgedOn = day; s.purgeActivity.run(new Date(Date.now() - ACTIVITY_DAYS * 864e5).toISOString().slice(0, 10)); }
+      s.noteActivity.run({ id, day, visits, syncs, changes });
+    },
     close: () => db.close()
   };
 }

@@ -319,6 +319,15 @@ try {
     assert.equal(messageDelete.status, 200);
     assert.match(await messageDelete.text(), /Message deleted: Admin test updated/);
     assert.doesNotMatch(await (await get('/change-log', { cookie: admin })).text(), /Admin test updated/);
+    assert.equal((await get('/admin/activity', { cookie: userSession })).status, 403, 'the activity view is for admins only');
+    await me(userSession); await me(userSession);
+    const activityPage = await (await get('/admin/activity?days=7', { cookie: admin })).text();
+    assert.match(page, /href="\/admin\/activity"[^>]*>Activity<\/a>/, 'the console links the activity view');
+    assert.match(activityPage, /<h2>Most active users<\/h2>/);
+    assert.match(activityPage, /aria-current="page">Last 7 days</);
+    assert.match(activityPage, /new1@example\.com<\/a>[\s\S]*?data-label="Active days">[\s\S]*?1<\/td>[\s\S]*?data-label="Page loads">\d+<\/td>/, 'page loads while signed in are counted');
+    assert.equal(store.db.prepare('SELECT visits FROM activity WHERE user_id = ?').get(idOf('new1@example.com')).visits >= 2, true);
+    assert.match(await (await get('/admin/activity?days=bogus', { cookie: admin })).text(), /aria-current="page">Last 30 days</, 'an unknown period falls back to 30 days');
     const usersBeforeBroadcast = store.db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
     const broadcast = await post('/admin/message', {
       recipient: 'all', date: '2026-11-04', title: 'Broadcast test', objects: 'This reaches users and admins.'

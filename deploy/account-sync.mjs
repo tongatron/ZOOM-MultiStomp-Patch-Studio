@@ -41,6 +41,15 @@ export function createAccountSync({ store, LIBMERGE, maxPatches }) {
     return { patches, deleted, docs };
   }
 
+  // How many patches, deletions and docs this sync changed in the account's copy (for the admin's activity view)
+  function changesOf(stored, merged) {
+    const before = new Map(stored.patches.map(p => [p.id, p.updatedAt]));
+    let n = merged.patches.filter(p => before.get(p.id) !== p.updatedAt).length;
+    n += Object.keys(merged.deleted).filter(id => !(id in stored.deleted)).length;
+    n += Object.entries(merged.docs).filter(([kind, doc]) => stored.docs[kind]?.updatedAt !== doc.updatedAt).length;
+    return n;
+  }
+
   // incoming is already cleaned (cleanState + cleanDocs). One transaction: the merge is atomic.
   function sync(userId, pedal, incoming) {
     db.exec('BEGIN IMMEDIATE');
@@ -53,6 +62,7 @@ export function createAccountSync({ store, LIBMERGE, maxPatches }) {
       merged.patches.forEach((p, pos) => q.addPatch.run(userId, pedal, p.id, JSON.stringify(p), pos, p.updatedAt, null));
       for (const [id, at] of Object.entries(merged.deleted)) q.addPatch.run(userId, pedal, id, '{}', -1, at, at);
       for (const [kind, doc] of Object.entries(merged.docs)) q.putDoc.run(userId, pedal, kind, JSON.stringify(doc.data), doc.updatedAt);
+      store.noteActivity?.(userId, { syncs: 1, changes: changesOf(stored, merged) });
       db.exec('COMMIT');
       return merged;
     } catch (error) {

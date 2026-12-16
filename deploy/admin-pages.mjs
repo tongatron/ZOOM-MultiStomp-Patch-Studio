@@ -90,7 +90,7 @@ const STYLE = `<style>
   }
 </style>`;
 
-const bar = `<nav class="admin-bar"><a class="btn btn-sm" href="/">&larr; Back to the site</a><a class="btn btn-sm" href="/change-log">Change log</a></nav>`;
+const bar = `<nav class="admin-bar"><a class="btn btn-sm" href="/">&larr; Back to the site</a><a class="btn btn-sm" href="/admin">Users</a><a class="btn btn-sm" href="/admin/activity">Activity</a><a class="btn btn-sm" href="/change-log">Change log</a></nav>`;
 const act = (action, id, label, extra = '') => `<form method="post" action="/admin/${action}"><input type="hidden" name="id" value="${esc(id)}">${extra}<button class="btn btn-sm" type="submit">${esc(label)}</button></form>`;
 const confirmDelete = user => {
   const popoverId = `delete-confirm-${user.id}`;
@@ -217,4 +217,31 @@ export function adminUserPage({ user, pedals }) {
 <span class="muted">Signed up ${dateTime(user.created_at)} · last sign-in ${dateTime(user.last_login)}</span></p>
 <p class="muted">Read only: this page shows the account's patches to help with problems; it cannot change them.</p></section>
 ${sections}</main>`);
+}
+
+// Most active accounts (GET /admin/activity): ranked by days with activity, then synced changes, edited patches, page loads.
+export function adminActivityPage({ me, users, days, periods, firstDay, keptDays }) {
+  const max = Math.max(1, ...users.map(u => u.active_days));
+  const rows = users.map((u, i) => `<tr>
+    <td data-label="#">${i + 1}</td>
+    <td data-label="Email"><a href="/admin/user/${esc(u.id)}">${esc(u.email)}</a> ${u.role === 'admin' ? '<span class="tag admin-role">admin</span>' : ''}${u.id === me.id ? ' <span class="muted">you</span>' : ''}${u.name ? `<div class="muted">${esc(u.name)}</div>` : ''}</td>
+    <td data-label="Active days"><span class="admin-meter" style="--w:${Math.round(u.active_days / max * 100)}%"></span>${u.active_days}</td>
+    <td data-label="Changes synced">${u.changes}</td><td data-label="Syncs">${u.syncs}</td>
+    <td data-label="Patches edited">${u.edited}</td><td data-label="Page loads">${u.visits}</td>
+    <td data-label="Last active">${date(u.last_active)}</td><td data-label="Last sign-in">${dateTime(u.last_login)}</td></tr>`).join('');
+  const switcher = periods.map(n => `<a class="btn btn-sm${n === days ? ' current' : ''}" href="/admin/activity?days=${n}"${n === days ? ' aria-current="page"' : ''}>Last ${n} days</a>`).join('');
+  return page('Activity', `${STYLE}<style>
+  .admin-meter { display: inline-block; width: 60px; height: 6px; margin-right: 8px; vertical-align: middle; border-radius: 3px;
+    background: linear-gradient(to right, var(--accent) var(--w), var(--border-muted) var(--w)); }
+  .admin-activity-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .admin-activity-tools .current { color: var(--fg); border-color: var(--accent); background: var(--bg-inset); }
+</style><main class="admin">${bar}
+<section class="auth-card"><h2>Most active users</h2>
+  <nav class="admin-activity-tools" aria-label="Period">${switcher}</nav>
+  ${users.length ? `<div class="admin-table admin-activity-table"><table aria-label="Most active users"><thead><tr><th>#</th><th>Email</th><th>Active days</th><th>Changes synced</th><th>Syncs</th><th>Patches edited</th><th>Page loads</th><th>Last active</th><th>Last sign-in</th></tr></thead>
+  <tbody>${rows}</tbody></table></div>` : `<p class="muted">No account was active in the last ${days} days.</p>`}
+  <p class="admin-results">Ranked by active days, then changes synced, patches edited and page loads.
+    <b>Active days</b>, <b>Changes synced</b> (patches, deletions and settings a sync changed in the account), <b>Syncs</b> and <b>Page loads</b> (pages opened while signed in) are daily counters kept ${keptDays} days${firstDay ? `, recorded since ${date(firstDay)}` : ', not recorded yet'}.
+    <b>Patches edited</b> counts the account's patches whose last change falls in the period, so it also covers the time before the counters.</p>
+</section></main>`);
 }

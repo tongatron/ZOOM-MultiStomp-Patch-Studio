@@ -11,7 +11,8 @@ import {
   EMAIL_RE, MIN_PASSWORD, SESSION_COOKIE, SESSION_DAYS, checkPassword, cleanEmail, cleanName, crossSite, fakeCheck, hashPassword,
   hashToken, isHttps, makeSession, newToken, newUserId, passwordProblem, rateLimiter, readCookie, safeNext, sessionCookie, sessionUser
 } from './auth.mjs';
-import { adminPage, adminUserPage } from './admin-pages.mjs';
+import { adminActivityPage, adminPage, adminUserPage } from './admin-pages.mjs';
+import { ACTIVITY_DAYS } from './db.mjs';
 import { openDb } from './db.mjs';
 import { PEDALS } from './pedals.mjs';
 import { mailConfig, mailHtml, sendMail, sendTelegram } from './mail.mjs';
@@ -115,6 +116,7 @@ export function createAccounts({ dataDir }) {
   // ---- user console (admins only) --------------------------------------------------------------
   const SORTS = { email: 'u.email', name: 'u.name', created: 'u.created_at', login: 'u.last_login', ...Object.fromEntries(PEDALS.map(({ id }) => [id, id])), change: 'last_change' };
   const PAGE_SIZES = [25, 50, 100];
+  const ACTIVITY_PERIODS = [7, 30, 90];
   const pageSizeOf = value => value === 'all' ? 0 : PAGE_SIZES.includes(Number(value)) ? Number(value) : 25;
   const pageOf = value => Math.max(1, Math.floor(Number(value)) || 1);
   const countOf = pedal => `(SELECT COUNT(*) FROM patches p WHERE p.user_id = u.id AND p.pedal = '${pedal}' AND p.deleted_at IS NULL)`;
@@ -210,6 +212,24 @@ export function createAccounts({ dataDir }) {
       if (!me) return;
       const p = url.searchParams;
       showAdmin(response, me, { query: (p.get('q') || '').slice(0, 100), sort: p.get('sort') || 'created', dir: p.get('dir') || 'desc', pageNumber: p.get('page') || 1, pageSize: p.get('size') || 25 });
+    },
+    // The most active accounts of the last N days: days with activity, syncs and the changes they brought,
+    // page loads, and patches whose own date falls in the period (also before the activity table existed)
+    'GET /admin/activity': (request, response, url) => {
+      const me = adminOnly(request, response, url.pathname);
+      if (!me) return;
+      const days = ACTIVITY_PERIODS.includes(Number(url.searchParams.get('days'))) ? Number(url.searchParams.get('days')) : 30;
+      const since = new Date(Date.now() - days * 864e5).toISOString();
+      const users = store.db.prepare(`SELECT u.id, u.email, u.name, u.role, u.last_login,
+          COALESCE(a.active_days, 0) AS active_days, COALESCE(a.visits, 0) AS visits, COALESCE(a.syncs, 0) AS syncs, COALESCE(a.changes, 0) AS changes,
+          (SELECT COUNT(*) FROM patches p WHERE p.user_id = u.id AND p.updated_at >= :since) AS edited,
+          (SELECT MAX(day) FROM activity WHERE user_id = u.id) AS last_active
+        FROM users u LEFT JOIN (SELECT user_id, COUNT(*) AS active_days, SUM(visits) AS visits, SUM(syncs) AS syncs, SUM(changes) AS changes
+          FROM activity WHERE day >= :day GROUP BY user_id) a ON a.user_id = u.id
+        WHERE a.active_days > 0 OR u.last_login >= :since OR edited > 0
+        ORDER BY active_days DESC, changes DESC, edited DESC, visits DESC, u.last_login DESC LIMIT 200`).all({ since, day: since.slice(0, 10) });
+      const firstDay = store.db.prepare('SELECT MIN(day) AS day FROM activity').get().day;
+      html(response, 200, adminActivityPage({ me, users, days, periods: ACTIVITY_PERIODS, firstDay, keptDays: ACTIVITY_DAYS }));
     },
     'GET /admin/users.xlsx': (request, response, url) => {
       const me = adminOnly(request, response);
@@ -583,6 +603,7 @@ export function createAccounts({ dataDir }) {
       const session = current(request);
       if (!session) return json(response, 200, { signedIn: false });
       const { user, expires } = session;
+      store.noteActivity(user.id, { visits: 1 });
       const messages = peekMessages(user.id);
       // A session used in its last week is renewed for another 30 days
       const renew = expires - Date.now() < 7 * 864e5 ? { 'Set-Cookie': signIn(request, user) } : {};

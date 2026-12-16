@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { openDb } from '../deploy/db.mjs';
 const LIBMERGE = createRequire(import.meta.url)('../site/library-merge.js');
 const ACCOUNT = createRequire(import.meta.url)('../site/account.js');
 let passed = 0;
@@ -171,6 +172,21 @@ try {
     assert.equal(cleaned.patches[0].output, null);
     assert.equal('extra' in cleaned.patches[0], false);
     assert.equal((await fetch(`${base}/api/account/sync/ms60b`, { method: 'POST', headers, body: 'x'.repeat(1_100_000) })).status, 413);
+  });
+
+  await test('account sync: each sync adds to the day counters of the account (syncs and the changes it made)', async () => {
+    const cookie = await signUp('counted@example.com');
+    const headers = { 'Content-Type': 'application/json', Cookie: cookie };
+    const send = body => fetch(`${base}/api/account/sync/ms60b`, { method: 'POST', headers, body: JSON.stringify(body) }).then(r => r.json());
+    await send({ patches: [patch('a', 'A', T(20)), patch('b', 'B', T(20))], deleted: {} });
+    await send({ patches: [patch('a', 'A', T(20)), patch('b', 'B', T(20))], deleted: {} });
+    await send({ patches: [patch('a', 'A2', T(21))], deleted: { b: T(21) } });
+    const store = openDb(join(dataDir, 'studio.db'));
+    const rows = store.db.prepare('SELECT a.* FROM activity a JOIN users u ON u.id = a.user_id WHERE u.email = ?').all('counted@example.com');
+    store.close();
+    assert.equal(rows.length, 1, 'one row per day');
+    assert.equal(rows[0].syncs, 3);
+    assert.equal(rows[0].changes, 4, '2 new patches, then nothing, then 1 edit and 1 deletion');
   });
 
   await test('account sync: a change made while the request is on its way is not lost', async () => {
