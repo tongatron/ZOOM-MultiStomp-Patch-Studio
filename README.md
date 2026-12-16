@@ -106,7 +106,7 @@ Original MS patch payloads can be inspected with `npm run decode:legacy -- patch
 | Pedal | Effects | Amp models | Patch builder | Advice | Pedal manager | Account sync | Tested on the pedal |
 |---|---|---|---|---|---|---|---|
 | **MS-60B+** bass | 97 | 11 bass amps | ✅ all 97 | Order, levels, low end, output; 12 styles | ✅ read and write | ✅ | ✅ firmware 1.20 |
-| **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | USB reads confirmed, writes under test | ✅ | ❌ not yet |
+| **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | USB read, backup and TEST A write verified on firmware 1.40 | ✅ | ❌ not yet |
 | **MS-70CDR+** spatial | 149 | — | ✅ all 149 | Order of pitch, modulation, delay and reverb; levels, delay | ✅ read and write | ✅ | 🔬 in progress |
 | **MS-200D+** drive | 217 | — | ⏳ effect IDs are partly known | — | ✅ read and write (one memory at a time) | — | ✅ firmware 1.30 |
 | **MS-80IR+** amp and IR | 41 | 23 | ⏳ not yet | — | 👁️ read-only | — | ❌ not yet |
@@ -117,6 +117,8 @@ Every pedal keeps its pages and data in its own folder: `site/ms-60b/`, `site/ms
 The paused development roadmap is in [`TODO.md`](TODO.md), including the evidence still needed before enabling broader pedal support.
 
 ## 🧪 MS-50G+ hardware testing
+
+Firmware 1.40 returned all 100 memories. The three-effect TEST A write to memory 100 matched the 224-byte USB payload exactly. The original export and automatic backup matched. Six effects, persistence and restore still need hardware tests. Run `node tools/ms50g-test.mjs` to check the reference payload without a pedal.
 
 The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Send feedback using **Write us** in the Testing banner.
 

@@ -54,7 +54,7 @@
       </nav>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal" aria-current="page"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
-    <div class="fs-note fs-testing" role="note"><p><b>Testing in progress.</b> USB reads and patch exports confirmed on firmware 1.40. Writes are still unverified.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
+    <div class="fs-note fs-testing" role="note"><p><b>Testing in progress.</b> USB read, backup, write and read-back confirmed for TEST A on firmware 1.40. Parameter checks continue.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
 
     <main class="fs-main fs-docs">
       <nav class="Box fs-pane fs-toc" aria-labelledby="toc-title">
@@ -67,14 +67,14 @@
           <article class="markdown-body" id="doc">
             <p>How to use ZOOM MultiStomp Studio with the ZOOM MS-50G+, from finding an effect to playing the patch. There is nothing to install and you do not need an account to start. The site is made for a computer or a tablet held sideways: it needs a window of at least 800 × 640 px, and below that it shows a notice instead (try the full-screen mode of the browser, <kbd class="gh-kbd">F11</kbd>).</p>
 
-            <p><b>Testing in progress.</b> Firmware 1.40 returned 100 memories and two patch exports. Back up the test memory before trying a generated patch.</p>
+            <p><b>Testing in progress.</b> On firmware 1.40, TEST A played correctly and the pedal returned all 224 bytes sent over USB. The automatic backup matched the original memory. Back up a spare memory before testing.</p>
 
             <h2 id="hardware-test">MS-50G+ hardware test</h2>
             <p>About 10 minutes. Note the pedal's firmware version (MENU → VERSION). Use a free memory you can overwrite.</p>
             <ol>
               <li><b>Read the pedal.</b> Connect with a USB data cable, close Handy Guitar Lab and open the <a href="pedal-manager.html">Pedal manager</a> in Chrome or Edge. Click <b>Connect the pedal</b>, allow MIDI access and check that the memory names match.</li>
               <li><b>Write one test patch.</b> Download <a href="test-patches/TEST-A.zptc?v=20261215" download>TEST-A.zptc</a>. Select the free memory and click <b>Send a .zptc file</b>. Check the destination before confirming the write. The manager backs up the old patch and reads the new one back. Note the result.</li>
-              <li><b>Check and play it.</b> On the pedal, open TEST A. Check that the effects appear in this order: COMPRESSOR (SENSE 6), MS1959 DRIVE (IN1 30), DELAY (TIME 350). Play a few notes and report any unexpected sound.</li>
+              <li><b>Check and play it.</b> On the pedal, open TEST A. Check that the effects appear in this order: COMPRESSOR (SENSE 6, ATTCK FAST, TONE 5, VOL 50), MS1959 DRIVE and DELAY (TIME 350 ms, MODE LONG). Record IN1 and IN2. The pedal showed 29 and 69 for stored values 30 and 70. Play a few notes and report any unexpected sound.</li>
             </ol>
             <p>Use <b>Write us</b> to send the firmware version and the result of each step. If a step fails, stop and send the exact message shown on screen.</p>
             <p>If USB access is unavailable, you can load TEST A using <a href="#load-on-pedal">Handy Guitar Lab</a> and report what you see and hear.</p>
@@ -135,6 +135,7 @@
             </ul>
             <p>The alerts at the top of the pane are about the patch itself:</p>
             <ul>
+              <li>A green <b>verified</b> label applies only to the displayed value observed on firmware 1.40. Other values may still need testing.</li>
               <li><b>Check on the pedal</b> lists parameters whose encoding was inferred by analogy ("unverified"): after loading the patch, check their values on the pedal. Point at the <b>i</b> icon beside the notice to see why.</li>
               <li><b>Raw values (format not decoded)</b> lists parameters where the builder asks for the stored value ("raw") instead of the value shown on the pedal. The <b>i</b> icon beside the notice explains why.</li>
               <li>Reminders such as <b>Give the patch a name</b>, and the messages after an import or a copied link, appear here too.</li>
@@ -157,7 +158,7 @@
             <p>Get the file with <b>Download .zptc</b> in the Patch builder. More in the <a href="https://zoomcorp.com/media/documents/E_HandyGuitarLab_for_MS-50Gplus.pdf" target="_blank" rel="noreferrer">Handy Guitar Lab guide (PDF)</a>.</p>
 
             <h2 id="pedal-manager">Load effects with the Pedal manager</h2>
-            <p>The <a href="pedal-manager.html">Pedal manager</a> can connect to the MS-50G+ over USB in Chrome or Edge. It reads the pedal memories, loads a saved patch or a <code>.zptc</code> file into a selected slot, keeps a backup before every write and reads the slot back afterwards. Writes are still unverified, so use a free test memory and confirm every write.</p>
+            <p>The <a href="pedal-manager.html">Pedal manager</a> can connect to the MS-50G+ over USB in Chrome or Edge. It reads the pedal memories, loads a saved patch or a <code>.zptc</code> file into a selected slot, keeps a backup before every write and reads the slot back afterwards. The three-effect write passed. Use a spare memory for further tests and confirm every write.</p>
 
             <h2 id="account">Keep your patches safe</h2>
             <p>You can use everything without signing in, but then your work lives only in one browser: clearing browsing data or using a private window loses it, and another browser or device won't have it.</p>
@@ -218,13 +219,13 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-12-15T15:04Z">Last update 15 December 2026 16:04 CET</time>
+      <time class="gh-updated" datetime="2026-12-16T16:56Z">Last update 16 December 2026 17:56 CET</time>
     </footer>
 
-    <script src="pedal.js?v=20261215-1"></script>
+    <script src="pedal.js?v=20261216-1"></script>
     <script src="../fullscreen.js?v=fs41-20261117"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
-    <script src="../account.js?v=20261215-1"></script>
+    <script src="../account.js?v=20261216-1"></script>
     <script src="../report.js?v=report9-20261206"></script>
     <script>
       FS.toc(document.getElementById('doc'), document.getElementById('toc'));

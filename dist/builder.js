@@ -411,6 +411,17 @@ function isDirty() {
 }
 
 // ---- chain ------------------------------------------------------------------------------------
+function observedOnPedal(slot, p) {
+  const values = PEDAL.hardwareTest?.displayed?.[catalog[slot.index].name];
+  return values?.[p.name] !== undefined && values[p.name] === slot.values[p.name];
+}
+
+function parameterBadge(slot, p) {
+  if (observedOnPedal(slot, p)) return `<span class="Label Label--success" title="This value was observed on firmware ${escapeHtml(PEDAL.hardwareTest.firmware)}">verified</span>`;
+  if (!p.codec) return '<span class="Label Label--attention" title="Format not decoded yet: enter the stored value">raw</span>';
+  return p.codec.verified ? '' : '<span class="Label Label--attention" title="Encoding inferred by analogy: check the value on the pedal">unverified</span>';
+}
+
 function paramControl(slot, p) {
   const value = slot.values[p.name];
   const id = `p-${slot.uid}-${p.name.replace(/[^a-z0-9]/gi, '')}`;
@@ -429,8 +440,7 @@ function paramControl(slot, p) {
     control = `<input type="range" class="slider" id="${id}" min="${min}" max="${c.max}" step="${c.step}" value="${escapeHtml(current)}" ${isOff ? 'data-off="1"' : ''} />`;
     shown = isOff && value === 'OFF' ? 'OFF' : c.label ? c.label(value) : c.step < 1 ? Number(value).toFixed(1) : value;
   }
-  const badge = !c ? '<span class="Label Label--attention" title="Format not decoded yet: enter the stored value">raw</span>'
-    : !c.verified ? '<span class="Label Label--attention" title="Encoding inferred by analogy: check the value on the pedal">unverified</span>' : '';
+  const badge = parameterBadge(slot, p);
   return `<div class="param" title="${escapeHtml(p.desc)}">
     <label class="param-head" for="${id}"><code>${escapeHtml(p.name)}</code><span class="param-val">${escapeHtml(shown)}</span></label>
     ${control}
@@ -508,7 +518,7 @@ function renderSummary() {
   const raw = [];
   state.effects.forEach(slot => catalog[slot.index].params.forEach(p => {
     if (!p.codec) raw.push(`${catalog[slot.index].lcd} ${p.name}`);
-    else if (!p.codec.verified) unverified.push(`${catalog[slot.index].lcd} ${p.name}`);
+    else if (!p.codec.verified && !observedOnPedal(slot, p)) unverified.push(`${catalog[slot.index].lcd} ${p.name}`);
   }));
   if (unverified.length) notices.push(['attention', `Check on the pedal: ${unverified.join(', ')}.`,
     'These parameters use an encoding inferred by analogy with similar ones, not yet confirmed on a pedal. After loading the patch, check their values on the pedal.']);
@@ -640,6 +650,11 @@ $('#chain-list').addEventListener('input', event => {
   }
   slot.values[name] = value;
   card.querySelector('.param-val').textContent = shown;
+  if (PEDAL.hardwareTest?.displayed?.[catalog[slot.index].name]) {
+    const foot = card.querySelector('.param-foot');
+    foot.querySelector('.Label')?.remove();
+    foot.insertAdjacentHTML('beforeend', parameterBadge(slot, p));
+  }
   try { queueLiveValue(slot, catalog[slot.index].params.indexOf(p) + 2, liveRawValue(p, value)); }
   catch (error) { setLiveStatus(`Live error: ${error.message}`, 'danger'); }
   scheduleEditorUpdate();

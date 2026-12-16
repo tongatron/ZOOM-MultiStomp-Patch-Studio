@@ -49,10 +49,10 @@
           <a href="builder.html">Patch builder</a>
           <a href="pedal-manager.html">Pedal manager</a>
       </nav>
-      <span class="Label Label--attention fs-test-tag" title="USB reads confirmed on firmware 1.40">Testing in progress</span>
+      <span class="Label Label--attention fs-test-tag" title="TEST A write and read-back confirmed on firmware 1.40">Testing in progress</span>
       <a class="fs-guide" href="guide.html" aria-label="Guide" title="Guide: how to use the site and load patches on the pedal"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.060 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.250 2.25Z"/></svg><span class="fs-guide-text">Guide</span></a>
     </header>
-    <div class="fs-note fs-testing" role="note"><p><b>Testing in progress.</b> USB reads and patch exports confirmed on firmware 1.40. Writes are still unverified.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
+    <div class="fs-note fs-testing" role="note"><p><b>Testing in progress.</b> USB read, backup, write and read-back confirmed for TEST A on firmware 1.40. Parameter checks continue.</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message.">Write us</button></div>
 
     <main class="fs-main fs-resources">
       <div class="fs-col fs-pane">
@@ -93,7 +93,7 @@
           </ul>
           <section class="Box resource-section" aria-labelledby="format-title">
             <div class="Box-header"><h2 class="Box-title" id="format-title">About the patch files</h2></div>
-            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. USB reads confirmed on firmware 1.40. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
+            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. Firmware 1.40 reported MIDI model 35 and 100 memories. TEST A in memory 100 matched the 224-byte USB payload exactly. The automatic backup matched the original export. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
           </section>
         </div>
       </div>
@@ -102,12 +102,14 @@
               <div class="fs-pane-body" tabindex="0" aria-label="Still to check">
       <div class="resource-check">
                 <ul class="check-list">
-                  <li><b>The whole format on an MS-50G+</b>: no generated patch has been imported on a real MS-50G+ yet. The structure and the encodings come from the MS-60B+.</li>
+                  <li><b>Writing patches on an MS-50G+</b> still needs a six-effect test, a restart and a backup restore.</li>
+                  <li><b>MS1959 DRIVE</b> displayed IN1 29 and IN2 69 for stored values 30 and 70. The input scale needs calibration.</li>
+                  <li><b>DELAY</b> showed LONG and 350 ms in TEST A. SHORT, tempo sync and other time values need separate checks. R OUT positions are still unknown.</li>
                   <li><b>Handy Guitar Lab add-ons</b>: the 24 add-on effects have no known effect ID, so the builder cannot use them.</li>
                   <li><b>PRM2 block</b>: only partly decoded on the MS-60B+; the rest of the patch data is copied from a reference export.</li>
                 </ul>
                 <h3>Unverified encoding <span class="Counter" id="check-unverified-count"></span></h3>
-                <p class="field-hint">The rule from displayed value to stored value is inferred by analogy. The builder marks these parameters "unverified": check the value on the pedal after importing the patch.</p>
+                <p class="field-hint">This list includes partially tested ranges. Only LONG has been confirmed for DELAY MODE. The builder marks these parameters "unverified": check the value on the pedal after importing the patch.</p>
                 <div class="md-table"><table class="check-table" id="check-unverified"></table></div>
                 <h3>Not decoded <span class="Counter" id="check-raw-count"></span></h3>
                 <p class="field-hint">The encoding is unknown: the builder asks for the stored value ("raw") instead of the value shown on the pedal.</p>

@@ -14,6 +14,8 @@ jobs:
           node-version: 22
       - name: Round-trip every reference patch byte for byte
         run: node tools/zptc.mjs roundtrip patches/0*
+      - name: Check MS-50G+ patches against firmware 1.40 read-back
+        run: node tools/ms50g-test.mjs
       - name: Advice engine and starter chains
         run: node tools/advice-test.mjs
       - name: Pedal over USB (simulated pedal)

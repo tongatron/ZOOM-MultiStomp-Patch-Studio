@@ -826,6 +826,20 @@ try {
       assert.equal(await page.locator('#chain-list .chain-item').count(), 6);
       assert.deepEqual((await page.evaluate(check, PAGES_50G['ms-50g/builder.html'])).issues, [], size.join(' × '));
     }
+    await page.evaluate(() => {
+      state.effects = ['COMPRESSOR', 'DELAY'].map(name =>
+        slotFor(catalog.find(fx => fx.name === name).index, PEDAL.hardwareTest.displayed[name]));
+      render();
+    });
+    const verified = page.locator('#chain-list .param-foot .Label--success');
+    assert.equal(await verified.count(), 5);
+    const mode = page.locator('#chain-list select[id$="-MODE"]');
+    await mode.selectOption('SHORT');
+    await page.waitForFunction(() => document.querySelector('#notices').textContent.includes('Delay MODE'));
+    assert.equal(await verified.count(), 4);
+    await mode.selectOption('LONG');
+    await page.waitForFunction(() => !document.querySelector('#notices').textContent.includes('Delay MODE'));
+    assert.equal(await verified.count(), 5);
     await page.evaluate(() => { state.effects = []; state.name = ''; render(); save(); });
 
     // the guide and resources: the pedal's own text and links

@@ -13,7 +13,7 @@
     "targetMask": "0x00040000",
     "supportUrl": "https://zoomcorp.com/en/de/multi-effects/multistomp-pedals/ms-50gplus/ms-50g-support/",
     "sourceUrl": "https://github.com/mungewell/zoom-zt2/tree/master/zoom_fx_ms-plus/ms-50gp",
-    "notes": "USB MIDI was added in firmware 1.30; this manager profile still needs hardware read-back."
+    "notes": "USB MIDI was added in firmware 1.30. Firmware 1.40 reported MIDI model 35 and 100 memories. TEST A in slot 100 matched the 224-byte PTCF v2 USB payload with three effects and no leading blank. The original memory matched the automatic backup."
   },
   "ms-70cdr": {
     "name": "ZOOM MS-70CDR+",

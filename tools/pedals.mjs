@@ -41,7 +41,7 @@ function statusBar(pedal) {
     : `Tell us about your ${pedal.name}: what works and what does not.`;
   const testing = pedal.status === 'Testing';
   const notice = testing
-    ? '<b>Testing in progress.</b> USB reads and patch exports confirmed on firmware 1.40. Writes are still unverified.'
+    ? '<b>Testing in progress.</b> USB read, backup, write and read-back confirmed for TEST A on firmware 1.40. Parameter checks continue.'
     : '<b>Beta</b> — this pedal has not been tested on real hardware yet.';
   return `<div class="fs-note ${testing ? 'fs-testing' : 'fs-beta'}" role="note"><p>${notice}</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
 }
