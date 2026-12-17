@@ -24,6 +24,7 @@ const ZPTC = (() => {
   const DEFAULT_TARGET_MASK = 0x00080000; // MS-60B+ fallback for callers that do not load pedal.js
   const PEDAL_TARGET_MASK = typeof PEDAL !== 'undefined' && Number.isInteger(PEDAL.targetMask) ? PEDAL.targetMask : DEFAULT_TARGET_MASK;
   const MAX_EFFECTS = typeof PEDAL !== 'undefined' && Number.isInteger(PEDAL.maxEffects) ? PEDAL.maxEffects : 6;
+  const OFF_RANGE_FROM_ZERO = typeof PEDAL !== 'undefined' && PEDAL.offRangeFromZero === true;
   const NAME_CHARS = /^[!%&'+,\-.=_ A-Za-z0-9]*$/; // characters accepted by Handy Guitar Lab
   const hex = s => Uint8Array.from(s.match(/../g), b => parseInt(b, 16));
   const toHex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
@@ -89,9 +90,13 @@ const ZPTC = (() => {
     }
     const offRange = r.match(/^OFF(?:,| –) (\d+)(?: – (\d+))?$/); // "OFF, 1 – 6" or "OFF – 100"
     if (offRange) {
-      const [min, max] = offRange[2] ? [+offRange[1], +offRange[2]] : [1, +offRange[1]];
+      // "OFF – 100" is the Effects List shorthand. On the MS-50G+ it is OFF, 0, 1 … 100 (stored 0, 1, 2 … 101): MS1959 DRIVE
+      // IN1 and IN2, firmware 1.40, 2026-12-17 (stored 31 and 71 are shown as 30 and 70). Opt-in per pedal: the MS-60B+ range
+      // of SUN CB DIST has not been read on a pedal.
+      const [min, max] = offRange[2] ? [+offRange[1], +offRange[2]] : [OFF_RANGE_FROM_ZERO ? 0 : 1, +offRange[1]];
+      const readOnPedal = OFF_RANGE_FROM_ZERO && !offRange[2] && !!PEDAL.hardwareTest?.verifiedOffRange?.[effect]?.includes(pname);
       return {
-        kind: 'off-number', min, max, step: 1, verified: false, fallback: /^(IN|GAIN)\d?$/.test(pname) ? Math.round(max / 2) : 'OFF', // OFF on an amp input would silence it
+        kind: 'off-number', min, max, step: 1, verified: readOnPedal, fallback: /^(IN|GAIN)\d?$/.test(pname) ? Math.round(max / 2) : 'OFF', // OFF on an amp input would silence it
         encode: v => { if (String(v).toUpperCase() === 'OFF') return 0; const n = Number(v); if (!(n >= min && n <= max)) throw new Error(`${pname} ${v} is outside ${r}`); return n - min + 1; },
         decode: s => s === 0 ? 'OFF' : s + min - 1
       };

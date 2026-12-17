@@ -121,9 +121,15 @@ The format stores unsigned integers. The conversion depends on the range documen
 | Integer `a – b` | `value − a` | TONE 50 → 50 | verified |
 | `-12.0 – 12.0`, `-20.0 – 20.0` | 0.5 steps: `(value − min) / 0.5` | EQ +1.5 dB → 27; BASS +4.0 → 48 | verified |
 | `±15.0`, `±10.0` (other amps) | same rule, by analogy | — | **unverified** |
-| `OFF, 1 – 6`, `OFF – 100` | OFF = 0, then `n − min + 1` | — | **unverified** |
+| `OFF, 1 – 6` | OFF = 0, then `n − min + 1` | — | **unverified** |
+| `OFF – 100` on the MS-50G+ (IN1, IN2 of the amps) | OFF = 0, then `n + 1`: the display runs OFF, 0, 1 … 100 | 30 → 31, 70 → 71 | **verified** on MS1959 DRIVE (firmware 1.40, 2026-12-17); the other amps by analogy |
+| `OFF – 100` on the MS-60B+ (SUN CB DIST) | OFF = 0, then `n` (not read on a pedal) | — | **unverified** |
 | amp MID-FREQ `32 Hz – 6.3 kHz` | knob step 0–31 (32 steps) | 220 Hz → 13 | all 32 steps read on the AMPG SVT; the other amps assumed |
 | Continuous frequencies, Q, `-10 – -1, 1 – 10` | unknown | — | the raw value is entered |
+
+**MS-50G+ input gain (2026-12-17).** The first TEST A stored IN1 and IN2 as 30 and 70 and the pedal showed 29 and 69. Set to 30 and 70 on the pedal and saved, the export stored 31 and 71 (all other effect bytes identical to the file we send), and the knob at the bottom of IN1 read OFF, 0, 1. So the stored value is the displayed value + 1, and 0 is OFF. The Effects List writes this range as `OFF – 100`.
+
+**DELAY TIME is not settled (2026-12-17).** The MS-50G+ showed 350 ms for stored 349 (+1, as in the table), but 620 ms for a stored 601 (Yellow, MODE LONG, 120 BPM; two exports taken two days apart hold the same effect bytes). A scale of one step per millisecond up to 600 and ten milliseconds per step above it fits both points (601 → 620), but two points cannot confirm it. The codec still decodes `1 – 4000` as stored + 1: do not change it before more pairs are read (display values around 600, then 1000, 2000 and 4000).
 
 The 0.5 step rule was deduced from the Graphic EQ of the "Big Black" patch. The stored values 16, 28, 33, 36 and 24 become −4, +2, +4.5, +6 and 0 dB only if 24 corresponds to 0 dB and the step is 0.5. It was then confirmed by importing GEN TEST2 on the pedal.
 
@@ -134,6 +140,8 @@ It is not fully deciphered. Two fields were identified by comparison:
 - **byte 10, bits 5–7**: the entry selected for editing, counted from 0 and counting the BLANK as an entry (so in a patch with the BLANK it equals the position in the chain). In `06FLIP` it is `0x4c` instead of `0x2c` because FLIPTOP (position 2) was selected. Patches stored by the pedal that nobody edited have 0; after browsing to the last slot of a 6-entry patch the pedal itself saved 5 (`0xac`, 2026-10-28, effects and values untouched). Inferred from those cases, not tested slot by slot.
 - **byte 20**: one bit for every slot that contains an amp. In `06FLIP` it is `0x08` (bit 3 = slot 2 + 1); in "Big Black" it is `0x40` (AMPG SVT in slot 5).
 - **bits 105–108, LSB-first**: a four-bit field named `rightPosition` by the reverse-engineered source. The site exposes it as `rightPositionRaw` and preserves it through `.zptc` import, My patches, patch links and export. On firmware 1.20, the connected `Big Black2` memory 1 provides the first calibration point: raw `2` is the R output between effects 1 and 2. The remaining values still need paired reads before they are considered confirmed.
+
+MS-50G+ (firmware 1.40, 2026-12-17) agrees: a TEST A saved after editing MS1959 DRIVE (entry 1, no BLANK) has byte 10 = `0x2c` (selected 1), and Yellow, after its four effects were browsed on the pedal, has `0x6c` (selected 3, the last one). Byte 11 was `0x04` in the edited TEST A and bytes 11–12 were `0x42 0x06` in a Yellow export of 2026-12-15 and `0x00 0x00` in the next one, with the same effects: they look like bookkeeping of the pedal, not part of the patch.
 
 The rest is copied from `01base` (template). Some fields of "Big Black" are still unexplained: byte 0 and bytes 11–12.
 

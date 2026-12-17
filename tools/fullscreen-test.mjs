@@ -832,14 +832,24 @@ try {
       render();
     });
     const verified = page.locator('#chain-list .param-foot .Label--success');
-    assert.equal(await verified.count(), 5);
+    // one green label for every value seen on the pedal: COMPRESSOR and DELAY of TEST A (4 + 4)
+    const seen = await page.evaluate(() => ['COMPRESSOR', 'DELAY'].reduce((n, name) => n + Object.keys(PEDAL.hardwareTest.displayed[name]).length, 0));
+    assert.equal(seen, 8);
+    assert.equal(await verified.count(), seen);
     const mode = page.locator('#chain-list select[id$="-MODE"]');
     await mode.selectOption('SHORT');
     await page.waitForFunction(() => document.querySelector('#notices').textContent.includes('Delay MODE'));
-    assert.equal(await verified.count(), 4);
+    assert.equal(await verified.count(), seen - 1);
     await mode.selectOption('LONG');
     await page.waitForFunction(() => !document.querySelector('#notices').textContent.includes('Delay MODE'));
-    assert.equal(await verified.count(), 5);
+    assert.equal(await verified.count(), seen);
+    // MS1959 DRIVE: IN1 and IN2 follow the display (OFF, 0, 1 at the bottom of the range) and nothing is left to check
+    await page.evaluate(() => {
+      state.effects = [slotFor(catalog.find(fx => fx.name === 'MS1959 DRIVE').index, PEDAL.hardwareTest.displayed['MS1959 DRIVE'])];
+      render();
+    });
+    assert.equal(await verified.count(), 7);
+    assert.equal(await page.locator('#notices').textContent().then(t => t.includes('MS1959 DRIVE')), false);
     await page.evaluate(() => { state.effects = []; state.name = ''; render(); save(); });
 
     // the guide and resources: the pedal's own text and links

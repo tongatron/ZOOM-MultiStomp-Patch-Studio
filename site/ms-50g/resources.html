@@ -95,7 +95,7 @@
           </ul>
           <section class="Box resource-section" aria-labelledby="format-title">
             <div class="Box-header"><h2 class="Box-title" id="format-title">About the patch files</h2></div>
-            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. Firmware 1.40 reported MIDI model 35 and 100 memories. TEST A in memory 100 matched the 224-byte USB payload exactly. The automatic backup matched the original export. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
+            <p class="resource-note">The <code>.zptc</code> format was reverse-engineered from exported patches and is not supported by ZOOM. Parameters marked "unverified" use an inferred encoding. Firmware 1.40 reported MIDI model 35 and 100 memories. TEST A in memory 100 matched the 224-byte USB payload exactly. The automatic backup matched the original export. After the input gain scale was corrected, the memory saved by the pedal itself holds the same effect data as the file. How it was done: <a href="../ms-60b/technical-notes.html">Technical notes</a>.</p>
           </section>
         </div>
       </div>
@@ -105,8 +105,9 @@
       <div class="resource-check">
                 <ul class="check-list">
                   <li><b>Writing patches on an MS-50G+</b> still needs a six-effect test, a restart and a backup restore.</li>
-                  <li><b>MS1959 DRIVE</b> displayed IN1 29 and IN2 69 for stored values 30 and 70. The input scale needs calibration.</li>
-                  <li><b>DELAY</b> showed LONG and 350 ms in TEST A. SHORT, tempo sync and other time values need separate checks. R OUT positions are still unknown.</li>
+                  <li><b>Input gain "OFF – 100"</b> (IN1 and IN2 of the amp models): on MS1959 DRIVE the lowest steps are OFF, 0, 1 and the stored value is the displayed value + 1. This was confirmed on firmware 1.40 and the builder follows it. The other amp models are assumed to work the same way and are still marked "unverified".</li>
+                  <li><b>DELAY TIME</b>: 350 ms was displayed correctly, but a stored value read as 602 ms was displayed as 620 ms (LONG, 120 BPM). The scale is probably not one step per millisecond above a certain time, so times above 350 ms may be shown wrongly until it is measured. SHORT and tempo sync also need separate checks.</li>
+                  <li><b>R OUT</b>: the setting was not found on the pedal itself, so the positions are still unknown.</li>
                   <li><b>Handy Guitar Lab add-ons</b>: the 24 add-on effects have no known effect ID, so the builder cannot use them.</li>
                   <li><b>PRM2 block</b>: only partly decoded on the MS-60B+; the rest of the patch data is copied from a reference export.</li>
                 </ul>
@@ -125,14 +126,14 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-12-16T23:29Z">Last update 17 December 2026 00:29 CET</time>
+      <time class="gh-updated" datetime="2026-12-17T16:39Z">Last update 17 December 2026 17:39 CET</time>
     </footer>
 
-    <script src="pedal.js?v=20261216-1"></script>
+    <script src="pedal.js?v=20261217-1"></script>
     <script src="../fullscreen.js?v=fs41-20261117"></script>
     <script src="effects-data.js?v=fx2-20261104"></script>
     <script src="firmware-data.js?v=zoom24-20261026"></script>
-    <script src="../zptc.js?v=20261215-1"></script>
+    <script src="../zptc.js?v=20261217-1"></script>
     <script src="../to-check.js?v=zoom45-20261027"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
     <script src="../account.js?v=20261216-1"></script>

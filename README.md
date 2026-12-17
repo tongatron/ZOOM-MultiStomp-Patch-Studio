@@ -118,7 +118,7 @@ The paused development roadmap is in [`TODO.md`](TODO.md), including the evidenc
 
 ## 🧪 MS-50G+ hardware testing
 
-Firmware 1.40 returned all 100 memories. The three-effect TEST A write to memory 100 matched the 224-byte USB payload exactly. The original export and automatic backup matched. Six effects, persistence and restore still need hardware tests. Run `node tools/ms50g-test.mjs` to check the reference payload without a pedal.
+Firmware 1.40 returned all 100 memories. The three-effect TEST A write to memory 100 matched the 224-byte USB payload exactly. The original export and automatic backup matched. The amp input gain `OFF – 100` is stored as the displayed value + 1 (OFF = 0), read on MS1959 DRIVE and checked against the pedal's own export. A DELAY TIME stored as 602 was displayed as 620, so times above 350 ms are still being measured. Six effects, persistence and restore still need hardware tests. Run `node tools/ms50g-test.mjs` to check the reference payload without a pedal.
 
 The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Send feedback using **Write us** in the Testing banner.
 
