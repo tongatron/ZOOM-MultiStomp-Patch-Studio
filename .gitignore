@@ -13,3 +13,4 @@ deploy/.env
 *.db-wal
 *.db-shm
 /docs/ms-50g-hardware-test.md
+/TODO.md

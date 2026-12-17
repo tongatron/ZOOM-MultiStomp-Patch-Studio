@@ -114,7 +114,6 @@ Original MS patch payloads can be inspected with `npm run decode:legacy -- patch
 
 Every pedal keeps its pages and data in its own folder: `site/ms-60b/`, `site/ms-50g/`, `site/ms-70cdr/`, `site/ms-200d/`, `site/ms-80ir/`, `site/ms-90lp/` (`pedal.js`, `effects-data.js`, `firmware-data.js`, `advice-rules.js`, effect images). The codec, builder, catalog, advice engine and Pedal manager are shared scripts in `site/`, and the list of pedals lives in one file, [`site/pedals.js`](site/pedals.js).
 
-The development roadmap is in [`TODO.md`](TODO.md), including the evidence still needed before enabling broader pedal support.
 
 ## 🧪 MS-50G+ hardware testing
 
