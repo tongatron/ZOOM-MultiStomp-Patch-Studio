@@ -40,7 +40,7 @@ Switch pedal from the menu at the top of every page: each one has its own addres
 | **MS-60B+** bass | [97 effects](https://zoommultistompstudio.tongatron.org/ms-60b/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-60b/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-60b/pedal-manager.html) | [Tone ideas](https://zoommultistompstudio.tongatron.org/ms-60b/tones.html) · [Guide](https://zoommultistompstudio.tongatron.org/ms-60b/guide.html) · [Technical notes](https://zoommultistompstudio.tongatron.org/ms-60b/technical-notes.html) | ✅ Tested on firmware 1.20 |
 | **MS-50G+** guitar | [127 effects](https://zoommultistompstudio.tongatron.org/ms-50g/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-50g/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-50g/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html) | 🧪 Testing in progress on firmware 1.40 |
 | **MS-70CDR+** spatial | [149 effects](https://zoommultistompstudio.tongatron.org/ms-70cdr/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-70cdr/builder.html) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-70cdr/pedal-manager.html) | [Guide](https://zoommultistompstudio.tongatron.org/ms-70cdr/guide.html) | 🔬 Testing on a real pedal |
-| **MS-200D+** drive | [217 effects](https://zoommultistompstudio.tongatron.org/ms-200d/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html) (read/write, one memory at a time) | [Guide](https://zoommultistompstudio.tongatron.org/ms-200d/guide.html) · [Resources](https://zoommultistompstudio.tongatron.org/ms-200d/resources.html) | ✅ Tested on firmware 1.30 |
+| **MS-200D+** drive | [217 effects](https://zoommultistompstudio.tongatron.org/ms-200d/) | [Patch builder](https://zoommultistompstudio.tongatron.org/ms-200d/builder.html) (experimental, 2 effects) | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-200d/pedal-manager.html) (read/write, one memory at a time) | [Guide](https://zoommultistompstudio.tongatron.org/ms-200d/guide.html) · [Resources](https://zoommultistompstudio.tongatron.org/ms-200d/resources.html) | ✅ Tested on firmware 1.30 |
 | **MS-80IR+** amp and IR | [41 effects](https://zoommultistompstudio.tongatron.org/ms-80ir/) | — | [Pedal manager](https://zoommultistompstudio.tongatron.org/ms-80ir/pedal-manager.html) (read-only) | [Guide](https://zoommultistompstudio.tongatron.org/ms-80ir/guide.html) | 🧪 Beta |
 | **MS-90LP+** looper | [8 loop effects, 68 rhythms](https://zoommultistompstudio.tongatron.org/ms-90lp/) | [Loop tools](https://zoommultistompstudio.tongatron.org/ms-90lp/loop-tools.html) | — | [Guide](https://zoommultistompstudio.tongatron.org/ms-90lp/guide.html) | 🧪 Beta |
 
@@ -90,12 +90,12 @@ MultiStomp Studio puts the whole pedal on your desk:
 | 🧪 **Beta features** *(MS-60B+, MS-50G+, MS-70CDR+)* | Off by default, switched on from the account menu. **Live mode** sends parameter and ON/OFF changes to the pedal's edit buffer and exposes experimental effect selection, tempo, routing, R OUT, tuner and pedal-status controls; these are unverified on the beta pedals. **Pedal audition** plays a clean bass loop through the MS-60B+ while you edit. |
 | 🔁 **Patch conversion research** *(MS-70CDR+)* | Includes an audited effect-ID map and an isolated experimental converter for original MS-70CDR patches. Compatible parameter names are translated when possible, with raw values as fallback; every converted patch must be verified on the pedal. |
 
-The multi-pedal expansion is tracked with `npm run audit:expansion`: it currently inventories 24 missing MS-50G+ add-on IDs, the MS-80IR+ USER IR slot and the still-unmapped MS-200D+ catalog. It reports gaps only; identifiers will be added after a pedal export, backup or firmware artifact confirms them.
+The multi-pedal expansion is tracked with `npm run audit:expansion`: it currently inventories 24 missing MS-50G+ add-on IDs and the MS-80IR+ USER IR slot (all 217 MS-200D+ IDs are mapped, from zoom-explorer). It reports gaps only; identifiers will be added after a pedal export, backup or firmware artifact confirms them.
 
 The experimental converter accepts either a decoded legacy patch JSON or the original binary payload: `npm run convert:legacy -- legacy.json converted.zptc` or `npm run convert:legacy -- patch.bin converted.zptc`. It also writes a verification report with conversion totals and unmatched-parameter details; an unmapped effect, partially translated effect or raw-parameter fallback makes the command exit with a warning status. Common parameter aliases and the original Ping-Pong Delay variant are handled explicitly, but remain experimental. The end-to-end binary path is covered by `npm run test:legacy-convert`.
 
 Original MS patch payloads can be inspected with `npm run decode:legacy -- patch.bin`; the decoder shows known legacy effect names when available and preserves the raw effect blocks and metadata for verification before conversion.
-| ☁️ **Free account** *(optional)* | Sync patches, settings, rule packs and pedal backups of the MS-60B+, MS-50G+ and MS-70CDR+ across devices. Download everything or delete the account at any time. Without an account everything stays in your browser. |
+| ☁️ **Free account** *(optional)* | Sync patches, settings, rule packs and pedal backups of the MS-60B+, MS-50G+, MS-70CDR+ and MS-200D+ across devices. Download everything or delete the account at any time. Without an account everything stays in your browser. |
 | 📰 **Change log and messages** | A public change log of what's new, and in-app messages from the administrators. |
 | ✉️ **Contact us for bugs or anything** | A short form on every page; the message goes to the site's own Telegram bot and nothing is stored on the server. |
 | 📖 **Guide and Resources** | A how-to Guide for every pedal, and the official ZOOM manuals (English and Italian) and Effects Lists one tab away. |
@@ -108,13 +108,13 @@ Original MS patch payloads can be inspected with `npm run decode:legacy -- patch
 | **MS-60B+** bass | 97 | 11 bass amps | ✅ all 97 | Order, levels, low end, output; 12 styles | ✅ read and write | ✅ | ✅ firmware 1.20 |
 | **MS-50G+** guitar | 127 | 22 (PREAMP) | ✅ 103 (add-on IDs not known yet) | Order, one amp model, levels, delay, output (guitar sources) | USB read, backup and TEST A write verified on firmware 1.40 | ✅ | ❌ not yet |
 | **MS-70CDR+** spatial | 149 | — | ✅ all 149 | Order of pitch, modulation, delay and reverb; levels, delay | ✅ read and write | ✅ | 🔬 in progress |
-| **MS-200D+** drive | 217 | — | ⏳ effect IDs are partly known | — | ✅ read and write (one memory at a time) | — | ✅ firmware 1.30 |
+| **MS-200D+** drive | 217 | — | 🧪 experimental, all 217, 2 effects (no DSP percentage: effect capacity instead) | Shared rules only | ✅ read and write (one memory at a time) | ✅ | ✅ firmware 1.30 |
 | **MS-80IR+** amp and IR | 41 | 23 | ⏳ not yet | — | 👁️ read-only | — | ❌ not yet |
 | **MS-90LP+** looper | 8 loop effects, 68 rhythms | — | no chain (it's a looper): Loop tools | — | — | — | ❌ not yet |
 
 Every pedal keeps its pages and data in its own folder: `site/ms-60b/`, `site/ms-50g/`, `site/ms-70cdr/`, `site/ms-200d/`, `site/ms-80ir/`, `site/ms-90lp/` (`pedal.js`, `effects-data.js`, `firmware-data.js`, `advice-rules.js`, effect images). The codec, builder, catalog, advice engine and Pedal manager are shared scripts in `site/`, and the list of pedals lives in one file, [`site/pedals.js`](site/pedals.js).
 
-The paused development roadmap is in [`TODO.md`](TODO.md), including the evidence still needed before enabling broader pedal support.
+The development roadmap is in [`TODO.md`](TODO.md), including the evidence still needed before enabling broader pedal support.
 
 ## 🧪 MS-50G+ hardware testing
 
