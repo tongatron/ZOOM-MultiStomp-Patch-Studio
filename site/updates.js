@@ -60,7 +60,7 @@
 
   window.SITE_UPDATES = Object.freeze({
     version: '1.3',
-    pushedAt: '2026-12-18T19:43Z',
+    pushedAt: '2026-12-18T20:03Z',
     released: '2026-12-18',
     entries: Object.freeze(entries.map(entry => Object.freeze(entry))),
     latest: entries[0]

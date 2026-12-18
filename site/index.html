@@ -75,7 +75,6 @@
       .lp-strip img { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: var(--radius); background: #000; }
       .lp-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--fg-muted); }
       .lp-facts strong { color: var(--fg); font-size: 15px; }
-      .lp-pedal-links { margin: 0; gap: 8px; }
       .lp-pedal p { margin: 0; font-size: 14px; color: var(--fg-muted); }
 
       /* Steps */
@@ -111,19 +110,13 @@
       /* Links */
 
       /* Screenshots of the studio */
+      .lp-switchable [data-pedal][hidden] { display: none; }
       .lp-shot { margin: 0; }
       .lp-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) * 2); background: var(--bg); box-shadow: 0 20px 50px rgba(0, 0, 0, .45); }
       .lp-shot figcaption { margin-top: 12px; font-size: 13px; color: var(--fg-muted); }
       .lp-shot--small img { box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
       .lp-shot--menu { max-width: 292px; justify-self: center; }
       /* Patch builder and Pedal manager: a switch above each screenshot shows the page of either pedal (all the switches move together; hidden until the script runs) */
-      .lp-switch { display: inline-flex; gap: 4px; margin: 0 0 12px; padding: 3px; border: 1px solid var(--border); border-radius: 2em; background: var(--bg-subtle); }
-      .lp-switch[hidden], .lp-switchable [data-pedal][hidden] { display: none; }
-      .lp-switch button { height: 28px; padding: 0 14px; border: 0; border-radius: 2em; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-muted); background: none; cursor: pointer; }
-      .lp-switch button:hover { color: var(--fg); }
-      .lp-switch button[aria-pressed="true"] { color: var(--fg); background: var(--bg-muted); box-shadow: inset 0 0 0 1px var(--border); }
-      .lp-switch button:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 2px; }
-      .lp-switch small { margin-left: 4px; font-size: 12px; font-weight: 500; color: var(--fg-muted); }
       .lp-tour-text .lp-cta { margin-top: 20px; }
       .lp-split--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: start; }
       .lp-stack { display: grid; gap: 28px; }
@@ -195,7 +188,7 @@
       <section id="studio" aria-labelledby="studio-title">
         <p class="lp-eyebrow">Patch builder and Pedal manager · MS-60B+ and MS-70CDR+</p>
         <h2 id="studio-title">Build a patch, then put it on the pedal</h2>
-        <p class="lp-lead">The two tools at the heart of the studio, the same for the MS-60B+ bass and the MS-70CDR+ spatial pedal, each with its own effects and advice. Switch the pedal above a picture to see its page.</p>
+        <p class="lp-lead">The two tools at the heart of the studio, the same for the MS-60B+ bass and the MS-70CDR+ spatial pedal, each with its own effects and advice. The pictures change pedal by themselves.</p>
         <div class="lp-tour">
           <div class="lp-tour-row">
             <div class="lp-tour-text">
@@ -208,12 +201,10 @@
                 <li><b>My patches:</b> save, compare, back up, and download a <code>.zptc</code> file for Handy Guitar Lab.</li>
                 <li><b>Undo and redo</b> for every edit, also for a deleted or duplicated patch.</li>
               </ul>
-              <div class="lp-cta lp-pedal-links"><a class="btn btn-sm btn-primary" href="ms-60b/builder.html">MS-60B+ builder</a> <a class="btn btn-sm" href="ms-70cdr/builder.html">MS-70CDR+ builder</a></div>
             </div>
             <figure class="lp-shot lp-switchable">
-              <div class="lp-switch" role="group" aria-label="Pedal shown" hidden><button type="button" data-pedal="ms60b" aria-pressed="true">MS-60B+<small>bass</small></button><button type="button" data-pedal="ms70cdr" aria-pressed="false">MS-70CDR+<small>spatial</small></button></div>
-              <img data-pedal="ms60b" src="landing/shots/ms60b-builder.webp" alt="The MS-60B+ Patch builder: My patches on the left with ALT ROCK open, its chain of six effects from DYNAMIC COMPRESSOR to ROOM REVERB in the middle, and on the right the saved patch at 85.1% DSP with Advice under it showing a tip." width="1920" height="1200" fetchpriority="high" />
-              <img data-pedal="ms70cdr" src="landing/shots/ms70cdr-builder.webp" alt="The MS-70CDR+ Patch builder under the yellow Testing bar: My patches on the left with DREAM WASH open, its chain of six effects from COMPRESSOR to HALL REVERB in the middle, and on the right the saved patch at 40.7% DSP with Advice under it." width="1920" height="1200" loading="lazy" hidden />
+              <img data-pedal="ms60b" src="landing/shots/ms60b-builder.webp?v=20261218" alt="The MS-60B+ Patch builder: My patches on the left with ALT ROCK open, its chain of six effects from DYNAMIC COMPRESSOR to ROOM REVERB in the middle, and on the right the saved patch at 85.1% DSP with Advice under it showing a tip." width="1920" height="1200" fetchpriority="high" />
+              <img data-pedal="ms70cdr" src="landing/shots/ms70cdr-builder.webp?v=20261218" alt="The MS-70CDR+ Patch builder under the yellow Testing bar: My patches on the left with DREAM WASH open, its chain of six effects from COMPRESSOR to HALL REVERB in the middle, and on the right the saved patch at 40.7% DSP with Advice under it." width="1920" height="1200" loading="lazy" hidden />
               <figcaption data-pedal="ms60b">MS-60B+ bass: a chain of 6 effects at 85.1% DSP, with a tip from Advice.</figcaption>
               <figcaption data-pedal="ms70cdr" hidden>MS-70CDR+ spatial: the same builder, with its modulation, delay and reverb effects and its own advice rules.</figcaption>
             </figure>
@@ -230,12 +221,10 @@
                 <li><b>Backup first:</b> before a memory is overwritten its patch is kept in Backups, and you can restore it.</li>
                 <li><b>Checked:</b> after a write the memory is read back, and <b>Undo</b> takes the change back.</li>
               </ul>
-              <div class="lp-cta lp-pedal-links"><a class="btn btn-sm btn-primary" href="ms-60b/pedal-manager.html">MS-60B+ manager</a> <a class="btn btn-sm" href="ms-70cdr/pedal-manager.html">MS-70CDR+ manager</a></div>
             </div>
             <figure class="lp-shot lp-switchable">
-              <div class="lp-switch" role="group" aria-label="Pedal shown" hidden><button type="button" data-pedal="ms60b" aria-pressed="true">MS-60B+<small>bass</small></button><button type="button" data-pedal="ms70cdr" aria-pressed="false">MS-70CDR+<small>spatial</small></button></div>
-              <img data-pedal="ms60b" src="landing/shots/ms60b-pedal-manager.webp" alt="The MS-60B+ Pedal manager with a pedal connected: the red pedal drawing and the connection box on the left, the 100 memories of the pedal in the middle with memory 4 ALT ROCK open to its six effects and its buttons, and My patches on the right, each with a button that sends it to the pedal." width="1920" height="1200" loading="lazy" />
-              <img data-pedal="ms70cdr" src="landing/shots/ms70cdr-pedal-manager.webp" alt="The MS-70CDR+ Pedal manager under the yellow Testing bar, with a pedal connected: the blue pedal drawing on the left, the memories of the pedal in the middle with memory 4 DREAM WASH open to its six effects, and My patches on the right." width="1920" height="1200" loading="lazy" hidden />
+              <img data-pedal="ms60b" src="landing/shots/ms60b-pedal-manager.webp?v=20261218" alt="The MS-60B+ Pedal manager with a pedal connected: the red pedal drawing and the connection box on the left, the 100 memories of the pedal in the middle with memory 4 ALT ROCK open to its six effects and its buttons, and My patches on the right, each with a button that sends it to the pedal." width="1920" height="1200" loading="lazy" />
+              <img data-pedal="ms70cdr" src="landing/shots/ms70cdr-pedal-manager.webp?v=20261218" alt="The MS-70CDR+ Pedal manager under the yellow Testing bar, with a pedal connected: the blue pedal drawing on the left, the memories of the pedal in the middle with memory 4 DREAM WASH open to its six effects, and My patches on the right." width="1920" height="1200" loading="lazy" hidden />
               <figcaption data-pedal="ms60b">MS-60B+: a memory open, ready to edit in the builder, rename or copy to My patches. Shown with a simulated pedal.</figcaption>
               <figcaption data-pedal="ms70cdr" hidden>MS-70CDR+: the same manager, now being tested on a real pedal. Shown with a simulated pedal.</figcaption>
             </figure>
@@ -252,7 +241,7 @@
             <p class="lp-lead" style="margin-bottom: 0;">Switch between them at the top of every page of the studio. The MS-60B+, MS-50G+ and MS-200D+ are tested on real pedals; the MS-70CDR+ is being tested, while the amp and looper pedals are in beta.</p>
           </div>
           <figure class="lp-shot lp-shot--small lp-shot--menu">
-            <img src="landing/shots/menu.webp?v=20261118" alt="The pedal menu at the top of the studio, open, showing the six ZOOM pedals and their status labels." width="438" height="426" loading="lazy" />
+            <img src="landing/shots/menu.webp?v=20261218" alt="The pedal menu at the top of the studio, open, showing the six ZOOM pedals and their status labels." width="438" height="426" loading="lazy" />
           </figure>
         </div>
         <div class="lp-pedals">
@@ -273,7 +262,6 @@
               <li><strong>12</strong> advice styles</li>
             </ul>
             <p>The full studio: advice on effect order and levels with sources, style profiles, and the Pedal manager to read and write the pedal over USB.</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-60b/">Effects</a> <a class="btn btn-sm" href="ms-60b/builder.html">Patch builder</a> <a class="btn btn-sm" href="ms-60b/pedal-manager.html">Pedal manager</a></div>
           </article>
 
           <article class="lp-pedal">
@@ -293,7 +281,6 @@
               <li><strong>103</strong> usable in the builder</li>
             </ul>
             <p>Effects, Patch builder and Pedal manager. USB read, automatic backup, writing with read-back, a six-effect patch and editing on the pedal were confirmed on a real MS-50G+. Some parameters are still marked "unverified".</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-50g/">Effects</a> <a class="btn btn-sm" href="ms-50g/builder.html">Patch builder</a> <a class="btn btn-sm" href="ms-50g/pedal-manager.html">Pedal manager</a></div>
           </article>
 
           <article class="lp-pedal lp-pedal--untested">
@@ -313,7 +300,6 @@
               <li><strong>6</strong> slots per patch</li>
             </ul>
             <p>Built from the official MS-70CDR+ documentation. The effects list is ready. Tests on a real pedal are under way; until they are done, check generated patches on the pedal.</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-70cdr/">Effects</a> <a class="btn btn-sm" href="ms-70cdr/builder.html">Patch builder</a> <a class="btn btn-sm" href="ms-70cdr/pedal-manager.html">Pedal manager</a></div>
           </article>
 
           <article class="lp-pedal">
@@ -333,7 +319,6 @@
               <li><strong>250</strong> memories</li>
             </ul>
             <p>Effects page and Guide, from the official Effects List. Plus a tested Pedal manager with one-memory-at-a-time writing, automatic backup and byte-by-byte read-back verification.</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-200d/">Effects</a> <a class="btn btn-sm" href="ms-200d/builder.html">Patch builder</a> <a class="btn btn-sm" href="ms-200d/pedal-manager.html">Pedal manager</a></div>
           </article>
 
           <article class="lp-pedal lp-pedal--untested">
@@ -353,7 +338,6 @@
               <li><strong>80</strong> memories</li>
             </ul>
             <p>Effects page and Guide, with the estimated DSP load of each effect, plus a read-only Pedal manager. Not tested on a real pedal yet.</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-80ir/">Effects</a> <a class="btn btn-sm" href="ms-80ir/pedal-manager.html">Pedal manager (read-only)</a></div>
           </article>
 
           <article class="lp-pedal lp-pedal--untested">
@@ -367,16 +351,10 @@
               <li><strong>90</strong> min per loop</li>
             </ul>
             <p>A looper, so no effect chain: the Effects page lists its loop effects, rhythms and specifications from the official manual, and the Loop tools work out loop lengths and tempos, with tap tempo and a song planner. Not tested on a real pedal yet.</p>
-            <div class="lp-cta lp-pedal-links"><a class="btn btn-sm" href="ms-90lp/">Effects</a> <a class="btn btn-sm" href="ms-90lp/loop-tools.html">Loop tools</a></div>
           </article>
         </div>
         <div class="lp-cta" style="margin-top: 24px;">
           <a class="btn btn-primary" href="ms-60b/">Open the studio</a>
-          <a class="btn" href="ms-50g/">MS-50G+ tested</a>
-          <a class="btn" href="ms-70cdr/">Open MS-70CDR+ studio</a>
-          <a class="btn" href="ms-200d/">MS-200D+ tested</a>
-          <a class="btn" href="ms-80ir/">MS-80IR+ (beta)</a>
-          <a class="btn" href="ms-90lp/">MS-90LP+ (beta)</a>
         </div>
       </section>
 
@@ -489,7 +467,7 @@
         <span class="gh-data">Data: ZOOM MS-60B+ and MS-50G+ Effects Lists © 2024 ZOOM CORPORATION. Not affiliated with ZOOM. Manufacturer names are used only to describe sonic character.</span>
         <div class="gh-footer-meta">
           <a class="gh-privacy" href="privacy.html">Privacy</a>
-          <time class="gh-updated" datetime="2026-12-18T19:43Z">Last update 18 December 2026 20:43 CET</time>
+          <time class="gh-updated" datetime="2026-12-18T20:03Z">Last update 18 December 2026 21:03 CET</time>
         </div>
       </div>
     </footer>
@@ -497,7 +475,7 @@
     <script src="account.js?v=20261218-1"></script>
     <script src="report.js?v=report9-20261206"></script>
     <script>
-      // Hero pedal carousel: the arrows (hidden until this runs) and the left/right keys swap the pedal and its name.
+      // Hero pedal carousel: the arrows (hidden until this runs) and the left/right keys swap the pedal and its name; it also advances by itself.
       (function () {
         var stage = document.querySelector('.lp-pedal-stage');
         if (!stage) return;
@@ -515,6 +493,18 @@
           names.forEach(function (name, k) { name.hidden = k !== current; });
         }
         prev.hidden = next.hidden = false;
+        // The pedal changes by itself every 5 seconds, except while the pointer or the keyboard focus is on the picture, while
+        // the tab is hidden, and for visitors who asked for less motion
+        var timer = null, paused = false;
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function play() { stop(); if (!paused && !still.matches && !document.hidden) timer = setInterval(function () { show(current + 1); }, 5000); }
+        function stop() { clearInterval(timer); timer = null; }
+        stage.addEventListener('mouseenter', function () { paused = true; stop(); });
+        stage.addEventListener('mouseleave', function () { paused = false; play(); });
+        stage.addEventListener('focusin', function () { paused = true; stop(); });
+        stage.addEventListener('focusout', function () { paused = false; play(); });
+        document.addEventListener('visibilitychange', play);
+        play();
         prev.addEventListener('click', function () { show(current - 1); });
         next.addEventListener('click', function () { show(current + 1); });
         stage.addEventListener('keydown', function (e) {
@@ -522,22 +512,25 @@
           else if (e.key === 'ArrowRight') show(current + 1);
         });
       })();
-      // Patch builder and Pedal manager: the switches (hidden until this runs) show the pages of one pedal in every picture
+      // Patch builder and Pedal manager: the pictures show one pedal at a time and change pedal by themselves every 7 seconds
+      // (the pointer on a picture holds it; with reduced motion the first pedal stays)
       (function () {
         var parts = document.querySelectorAll('.lp-switchable [data-pedal]');
-        function pick(pedal) {
-          parts.forEach(function (part) {
-            if (part.tagName === 'BUTTON') part.setAttribute('aria-pressed', String(part.dataset.pedal === pedal));
-            else part.hidden = part.dataset.pedal !== pedal;
-          });
-        }
-        document.querySelectorAll('.lp-switch').forEach(function (group) {
-          group.hidden = false;
-          group.addEventListener('click', function (e) {
-            var button = e.target.closest('button[data-pedal]');
-            if (button) pick(button.dataset.pedal);
-          });
+        var order = [];
+        parts.forEach(function (part) { if (order.indexOf(part.dataset.pedal) < 0) order.push(part.dataset.pedal); });
+        var shown = 0, held = false;
+        function pick(pedal) { parts.forEach(function (part) { part.hidden = part.dataset.pedal !== pedal; }); }
+        pick(order[0]);
+        if (order.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.lp-switchable').forEach(function (figure) {
+          figure.addEventListener('mouseenter', function () { held = true; });
+          figure.addEventListener('mouseleave', function () { held = false; });
         });
+        setInterval(function () {
+          if (held || document.hidden) return;
+          shown = (shown + 1) % order.length;
+          pick(order[shown]);
+        }, 7000);
       })();
     </script>
   <script src="https://tongatron.org/xmas-popup.js?v=2" defer></script>
