@@ -161,6 +161,8 @@ Special thanks to Keiichiro Araihara for his help with the Zoom MS-70CDR+ pedal.
 
 Special thanks to Mike Gloeckner for his help with the Zoom MS-200D+ Drive pedal.
 
+Special thanks to Mike Gloeckner for testing the Zoom MS-50G+ guitar pedal on firmware 1.40.
+
 <div align="center">
 
 ---
