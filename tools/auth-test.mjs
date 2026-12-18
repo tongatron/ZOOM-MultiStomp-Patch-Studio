@@ -327,6 +327,12 @@ try {
     assert.match(activityPage, /aria-current="page">Last 7 days</);
     assert.match(activityPage, /new1@example\.com<\/a>[\s\S]*?data-label="Active days">[\s\S]*?1<\/td>[\s\S]*?data-label="Page loads">\d+<\/td>/, 'page loads while signed in are counted');
     assert.equal(store.db.prepare('SELECT visits FROM activity WHERE user_id = ?').get(idOf('new1@example.com')).visits >= 2, true);
+    assert.match(activityPage, /<th>Pedals<\/th>/, 'the activity view has a Pedals column');
+    store.db.prepare("INSERT INTO patches (user_id, pedal, id, data, pos, updated_at, deleted_at) VALUES (?, ?, ?, '{}', 0, ?, ?)").run(idOf('new1@example.com'), 'ms50g', 'p-pedals-1', new Date().toISOString(), null);
+    store.db.prepare("INSERT INTO patches (user_id, pedal, id, data, pos, updated_at, deleted_at) VALUES (?, ?, ?, '{}', 1, ?, ?)").run(idOf('new1@example.com'), 'ms60b', 'p-pedals-2', new Date().toISOString(), new Date().toISOString());
+    const pedalsPage = await (await get('/admin/activity?days=7', { cookie: admin })).text();
+    assert.match(pedalsPage, /new1@example\.com<\/a>[\s\S]*?data-label="Pedals"><span class="tag">MS-50G\+ 1<\/span><\/td>/, 'the pedals with saved patches are listed, a deleted patch does not count');
+    store.db.prepare("DELETE FROM patches WHERE id LIKE 'p-pedals-%'").run();
     assert.match(await (await get('/admin/activity?days=bogus', { cookie: admin })).text(), /aria-current="page">Last 30 days</, 'an unknown period falls back to 30 days');
     const usersBeforeBroadcast = store.db.prepare('SELECT COUNT(*) AS n FROM users').get().n;
     const broadcast = await post('/admin/message', {

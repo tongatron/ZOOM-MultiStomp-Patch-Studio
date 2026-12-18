@@ -225,6 +225,7 @@ export function adminActivityPage({ me, users, days, periods, firstDay, keptDays
   const rows = users.map((u, i) => `<tr>
     <td data-label="#">${i + 1}</td>
     <td data-label="Email"><a href="/admin/user/${esc(u.id)}">${esc(u.email)}</a> ${u.role === 'admin' ? '<span class="tag admin-role">admin</span>' : ''}${u.id === me.id ? ' <span class="muted">you</span>' : ''}${u.name ? `<div class="muted">${esc(u.name)}</div>` : ''}</td>
+    <td data-label="Pedals">${PEDALS.map(({ id, name }) => { const h = u.pedals?.find(x => x.pedal === id); return h ? `<span class="tag">${esc(name)} ${h.n}</span>` : ''; }).filter(Boolean).join(' ') || '<span class="muted">none</span>'}</td>
     <td data-label="Active days"><span class="admin-meter" style="--w:${Math.round(u.active_days / max * 100)}%"></span>${u.active_days}</td>
     <td data-label="Changes synced">${u.changes}</td><td data-label="Syncs">${u.syncs}</td>
     <td data-label="Patches edited">${u.edited}</td><td data-label="Page loads">${u.visits}</td>
@@ -238,10 +239,11 @@ export function adminActivityPage({ me, users, days, periods, firstDay, keptDays
 </style><main class="admin">${bar}
 <section class="auth-card"><h2>Most active users</h2>
   <nav class="admin-activity-tools" aria-label="Period">${switcher}</nav>
-  ${users.length ? `<div class="admin-table admin-activity-table"><table aria-label="Most active users"><thead><tr><th>#</th><th>Email</th><th>Active days</th><th>Changes synced</th><th>Syncs</th><th>Patches edited</th><th>Page loads</th><th>Last active</th><th>Last sign-in</th></tr></thead>
+  ${users.length ? `<div class="admin-table admin-activity-table"><table aria-label="Most active users"><thead><tr><th>#</th><th>Email</th><th>Pedals</th><th>Active days</th><th>Changes synced</th><th>Syncs</th><th>Patches edited</th><th>Page loads</th><th>Last active</th><th>Last sign-in</th></tr></thead>
   <tbody>${rows}</tbody></table></div>` : `<p class="muted">No account was active in the last ${days} days.</p>`}
   <p class="admin-results">Ranked by active days, then changes synced, patches edited and page loads.
     <b>Active days</b>, <b>Changes synced</b> (patches, deletions and settings a sync changed in the account), <b>Syncs</b> and <b>Page loads</b> (pages opened while signed in) are daily counters kept ${keptDays} days${firstDay ? `, recorded since ${date(firstDay)}` : ', not recorded yet'}.
+    <b>Pedals</b> lists the pedals the account keeps saved patches for, with how many; it shows what is stored, not what was used in the period.
     <b>Patches edited</b> counts the account's patches whose last change falls in the period, so it also covers the time before the counters.</p>
 </section></main>`);
 }

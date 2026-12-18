@@ -228,6 +228,9 @@ export function createAccounts({ dataDir }) {
           FROM activity WHERE day >= :day GROUP BY user_id) a ON a.user_id = u.id
         WHERE a.active_days > 0 OR u.last_login >= :since OR edited > 0
         ORDER BY active_days DESC, changes DESC, edited DESC, visits DESC, u.last_login DESC LIMIT 200`).all({ since, day: since.slice(0, 10) });
+      // The pedals each account keeps patches for (saved patches, not deleted ones): a count per pedal
+      const held = store.db.prepare('SELECT user_id, pedal, COUNT(*) AS n FROM patches WHERE deleted_at IS NULL GROUP BY user_id, pedal').all();
+      for (const u of users) u.pedals = held.filter(h => h.user_id === u.id).map(h => ({ pedal: h.pedal, n: h.n }));
       const firstDay = store.db.prepare('SELECT MIN(day) AS day FROM activity').get().day;
       html(response, 200, adminActivityPage({ me, users, days, periods: ACTIVITY_PERIODS, firstDay, keptDays: ACTIVITY_DAYS }));
     },
