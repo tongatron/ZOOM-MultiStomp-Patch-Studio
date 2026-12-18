@@ -3,6 +3,12 @@
 (() => {
   const entries = [
     {
+      date: '2026-12-18',
+      kind: 'Release',
+      title: 'Version 1.3: MS-50G+ tested on firmware 1.40',
+      objects: 'The MS-50G+ is now tested on a real pedal with firmware 1.40. USB reading, automatic backups, writing with byte-by-byte read-back, a six-effect patch, editing on the pedal, a restart and the return to an empty patch all worked. The Patch Builder now follows the pedal: the amp input gain (OFF, 0 to 100) and the delay time (1 ms steps up to 600 ms, then 10 ms steps up to 4000 ms) match what the pedal shows, and a patch with no effects opens as an empty patch. Special thanks to Mike Gloeckner for testing the MS-50G+.'
+    },
+    {
       date: '2026-12-06',
       kind: 'Release',
       title: 'Version 1.2: clearer patches and tested MS-200D+ support',
@@ -53,9 +59,9 @@
   ];
 
   window.SITE_UPDATES = Object.freeze({
-    version: '1.2',
-    pushedAt: '2026-12-18T18:56Z',
-    released: '2026-12-06',
+    version: '1.3',
+    pushedAt: '2026-12-18T19:43Z',
+    released: '2026-12-18',
     entries: Object.freeze(entries.map(entry => Object.freeze(entry))),
     latest: entries[0]
   });

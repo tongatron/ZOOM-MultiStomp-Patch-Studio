@@ -518,7 +518,7 @@ const ACCOUNT = (() => {
     if (typeof window === 'undefined' || window.SITE_UPDATES || typeof document === 'undefined') return Promise.resolve();
     return new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = '/updates.js?v=updates8-20261216';
+      script.src = '/updates.js?v=updates9-20261218';
       script.onload = resolve;
       script.onerror = resolve; // the account remains usable if an offline cache has no manifest yet
       (document.head || document.documentElement).append(script);
