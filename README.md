@@ -117,7 +117,7 @@ Every pedal keeps its pages and data in its own folder: `site/ms-60b/`, `site/ms
 
 ## 🧪 MS-50G+ hardware testing
 
-Firmware 1.40 returned all 100 memories. The three-effect TEST A write to memory 100 matched the 224-byte USB payload exactly. The original export and automatic backup matched. The amp input gain `OFF – 100` is stored as the displayed value + 1 (OFF = 0), read on MS1959 DRIVE and checked against the pedal's own export. A DELAY TIME stored as 602 was displayed as 620, so times above 350 ms are still being measured. Six effects, persistence and restore still need hardware tests. Run `node tools/ms50g-test.mjs` to check the reference payload without a pedal.
+Firmware 1.40 returned all 100 memories. The three-effect TEST A write to memory 100 matched the 224-byte USB payload exactly. The original export and automatic backup matched. The amp input gain `OFF – 100` is stored as the displayed value + 1 (OFF = 0), read on MS1959 DRIVE and checked against the pedal's own export. The DELAY TIME runs in 1 ms steps up to 600 ms and in 10 ms steps up to 4000 ms (stored 349, 499 and 601 were shown as 350, 500 and 620 ms). A six-effect patch (TEST C), an edit with a restart and the return to an empty patch also worked on the pedal. Run `node tools/ms50g-test.mjs` to check the reference payload without a pedal.
 
 The [MS-50G+ Guide](https://zoommultistompstudio.tongatron.org/ms-50g/guide.html#hardware-test) includes the short hardware test and downloadable patches. Send feedback using **Write us** in the Testing banner.
 

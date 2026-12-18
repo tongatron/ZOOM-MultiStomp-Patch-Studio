@@ -68,6 +68,17 @@ assert.deepEqual(['OFF', 0, 1, 30, 100].map(v => off.encode(v)), [0, 1, 2, 31, 1
 assert.equal(off.verified, true);
 assert.equal(ZPTC.codec('OFF – 100', 'IN1', 'MS45OS DRIVE').verified, false);
 assert.equal(ZPTC.codec('OFF, 0 – 100', 'GAIN1', 'ANY').encode(0), 1);
+// DELAY TIME: 1 ms steps up to 600 ms, then 10 ms steps (SHORT 1 … 600 and LONG 600 … 4000 on the pedal, 2026-12-18). Stored
+// 349, 499 and 601 were shown as 350, 500 and 620 ms; Yellow's 620 had been read as 602 with a plain +1 rule.
+const time = ZPTC.codec('1 – 4000', 'TIME', 'DELAY');
+assert.deepEqual([0, 349, 499, 599, 600, 601, 639, 939].map(v => time.decode(v)), [1, 350, 500, 600, 610, 620, 1000, 4000]);
+assert.deepEqual([1, 350, 500, 600, 610, 620, 1000, 4000].map(v => time.encode(v)), [0, 349, 499, 599, 600, 601, 639, 939]);
+assert.deepEqual([0, 605, 614, 3999, 4000].map(v => time.snap(v)), [1, 610, 610, 4000, 4000]);
+assert.throws(() => time.encode(4001));
+assert.equal(time.verified, true);
+// The other delays were not measured: they keep the plain rule (and so does the MS-60B+ DELAY, further down)
+assert.equal(ZPTC.codec('1 – 4000', 'TIME', 'ANALOG DELAY').encode(1000), 999);
+assert.equal(ZPTC.codec('1 – 4000', 'TIME', 'ANALOG DELAY').snap, undefined);
 // The MS-60B+ keeps its mapping: SUN CB DIST "OFF – 100" has not been read on a pedal.
 const ms60 = vm.runInNewContext(['ms-60b/pedal.js', 'ms-60b/effects-data.js', 'ms-60b/firmware-data.js', 'zptc.js']
   .map(path => readFileSync(new URL('../site/' + path, import.meta.url), 'utf8')).join('\n;\n') + '\n;({ ZPTC })').ZPTC;
@@ -75,6 +86,8 @@ const dist = ms60.codec('OFF – 100', 'DIST', 'SUN CB');
 assert.deepEqual([0, 1, 100].map(v => dist.decode(v)), ['OFF', 1, 100]);
 assert.deepEqual(['OFF', 1, 100].map(v => dist.encode(v)), [0, 1, 100]);
 assert.equal(dist.verified, false);
+assert.equal(ms60.codec('1 – 4000', 'TIME', 'DELAY').encode(1000), 999);
+assert.equal(ms60.codec('1 – 4000', 'TIME', 'DELAY').snap, undefined);
 const originals = process.argv.slice(2);
 assert.ok(originals.length === 0 || originals.length === 2, 'Supply both original exports or neither');
 for (const [i, chain] of [['REDLOOM DRIVE'], ['EP DRIVE', 'DELAY', 'UK 30A DRIVE', '1176 LIMITER']].entries()) {
@@ -88,6 +101,7 @@ for (const [i, chain] of [['REDLOOM DRIVE'], ['EP DRIVE', 'DELAY', 'UK 30A DRIVE
     const patch = check(readFileSync(originals[i]));
     assert.equal(patch.rightPositionRaw, raw);
     assert.deepEqual(Array.from(patch.effects, e => e.effect), chain);
+    if (i === 1) assert.equal(patch.effects[1].params.TIME, 620); // Yellow's DELAY showed 620 ms on the pedal
     assert.equal(flags(patch), expected);
     const rebuilt = ZPTC.encode({ ...patch, _prm2Refresh: true });
     assert.equal(flags(check(rebuilt.file)), expected);

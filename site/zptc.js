@@ -25,6 +25,7 @@ const ZPTC = (() => {
   const PEDAL_TARGET_MASK = typeof PEDAL !== 'undefined' && Number.isInteger(PEDAL.targetMask) ? PEDAL.targetMask : DEFAULT_TARGET_MASK;
   const MAX_EFFECTS = typeof PEDAL !== 'undefined' && Number.isInteger(PEDAL.maxEffects) ? PEDAL.maxEffects : 6;
   const OFF_RANGE_FROM_ZERO = typeof PEDAL !== 'undefined' && PEDAL.offRangeFromZero === true;
+  const TIME_SCALE = typeof PEDAL !== 'undefined' && PEDAL.timeScale ? PEDAL.timeScale : null; // { param, effects, knee, step }
   const NAME_CHARS = /^[!%&'+,\-.=_ A-Za-z0-9]*$/; // characters accepted by Handy Guitar Lab
   const hex = s => Uint8Array.from(s.match(/../g), b => parseInt(b, 16));
   const toHex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
@@ -73,6 +74,22 @@ const ZPTC = (() => {
         decode: s => s,
         // The value shown by the pedal at a step, or the known values on either side
         label: s => table.shown[s] ?? `step ${s} (${table.shown[Math.max(...known.filter(k => k < s))]} – ${table.shown[Math.min(...known.filter(k => k > s))]})`
+      };
+    }
+    // MS-50G+ DELAY TIME (firmware 1.40, 2026-12-18): up to `knee` ms the stored value counts 1 ms steps (stored 349 = 350 ms),
+    // above it 10 ms steps (stored 600 = 610 ms, 601 = 620 ms, 939 = 4000 ms). On the pedal MODE SHORT goes 1 … 600 ms in 1 ms
+    // steps and MODE LONG goes 600 … 4000 ms in 10 ms steps. Only the effects named in PEDAL.timeScale were measured.
+    const timeScale = TIME_SCALE && pname === TIME_SCALE.param && TIME_SCALE.effects.includes(effect) ? r.match(/^1 – (\d+)$/) : null;
+    if (timeScale) {
+      const max = +timeScale[1], { knee, step } = TIME_SCALE;
+      const toRaw = ms => ms <= knee ? ms - 1 : knee - 1 + Math.round((ms - knee) / step);
+      const toMs = raw => raw <= knee - 1 ? raw + 1 : knee + (raw - (knee - 1)) * step;
+      return {
+        kind: 'number', min: 1, max, step: 1, verified: true, fallback: Math.min(max, 500),
+        encode: v => { const n = Number(v); if (!(n >= 1 && n <= max)) throw new Error(`${pname} ${v} is outside ${r}`); return toRaw(n); },
+        decode: toMs,
+        // The nearest time the pedal can show (above the knee it moves in tens): the builder snaps the slider to it
+        snap: v => toMs(toRaw(Math.min(Math.max(Math.round(Number(v)), 1), max)))
       };
     }
     const num = r.match(/^(-?\d+(?:\.\d+)?) – (-?\d+(?:\.\d+)?)$/);
@@ -221,7 +238,7 @@ const ZPTC = (() => {
         const fx = byId.get(entry.id);
         const params = {};
         fx?.params.forEach(([pname, , range], p) => {
-          const c = codec(range, pname);
+          const c = codec(range, pname, fx.name);
           params[pname] = c ? c.decode(entry.raw[p]) : { raw: entry.raw[p], range };
         });
         return {
@@ -262,7 +279,7 @@ const ZPTC = (() => {
       const raw = item.raw ? [...item.raw] : new Array(12).fill(0);
       if (!item.raw) Object.entries(HIDDEN_DEFAULTS[fx.category] ?? {}).forEach(([i, v]) => { raw[i] = v; });
       fx.params.forEach(([pname, , range], p) => {
-        const c = codec(range, pname);
+        const c = codec(range, pname, fx.name);
         const given = item.params && pname in item.params;
         if (!given && item.raw) return;
         const value = given ? item.params[pname] : c ? c.fallback : { raw: 0 };

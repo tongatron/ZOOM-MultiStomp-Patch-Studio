@@ -850,6 +850,26 @@ try {
     });
     assert.equal(await verified.count(), 7);
     assert.equal(await page.locator('#notices').textContent().then(t => t.includes('MS1959 DRIVE')), false);
+    // DELAY TIME: the slider snaps to the times the pedal can show (1 ms steps up to 600 ms, tens above it)
+    await page.evaluate(() => {
+      state.effects = [slotFor(catalog.find(fx => fx.name === 'DELAY').index, { TIME: 350, MODE: 'LONG', REPEAT: 30, MIX: 25 })];
+      render();
+    });
+    const delayTime = page.locator('#chain-list input[type="range"][id$="-TIME"]');
+    await delayTime.fill('605');
+    assert.equal(await page.evaluate(() => state.effects[0].values.TIME), 610);
+    assert.equal(await delayTime.inputValue(), '610');
+    await delayTime.fill('599');
+    assert.equal(await page.evaluate(() => state.effects[0].values.TIME), 599);
+    await page.evaluate(() => { state.effects = []; state.name = ''; render(); save(); });
+    // a link to a patch with no effects (an Empty memory) opens an empty chain, with no "broken link" message
+    const emptyLink = await page.evaluate(() => PATCHLINK.encode({ name: 'Empty', effects: [] }));
+    await page.goto(`${base}/ms-50g/builder.html?empty=1#p=${emptyLink}`);
+    await page.waitForSelector('#chain-list', { state: 'attached' });
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('#chain-list .chain-item').count(), 0);
+    assert.equal(await page.inputValue('#patch-name'), 'Empty');
+    assert.equal((await page.locator('body').textContent()).includes('broken or incomplete'), false);
     await page.evaluate(() => { state.effects = []; state.name = ''; render(); save(); });
 
     // the guide and resources: the pedal's own text and links
@@ -862,7 +882,8 @@ try {
     await page.locator('#doc a[href="resources.html"]').click();
     await page.waitForURL(/\/ms-50g\/resources\.html$/);
     assert.deepEqual(await page.locator('.resource a[aria-label^="Official manual"]').evaluateAll(links => links.map(a => a.href)), ['https://zoomcorp.com/manuals/ms-50gplus-en/', 'https://zoomcorp.com/manuals/ms-50gplus-it/']);
-    assert.match(await page.locator('.check-list').textContent(), /Writing patches on an MS-50G\+/);
+    assert.match(await page.locator('.check-list').textContent(), /DELAY TIME of the DELAY effect/);
+    assert.doesNotMatch(await page.locator('.check-list').textContent(), /Writing patches on an MS-50G\+/);
     assert.equal(await page.locator('.fs-status a[href="../privacy.html"]').count(), 1, 'the privacy page is the one of the site');
   });
 

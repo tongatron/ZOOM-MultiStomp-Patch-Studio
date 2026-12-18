@@ -104,9 +104,8 @@
               <div class="fs-pane-body" tabindex="0" aria-label="Still to check">
       <div class="resource-check">
                 <ul class="check-list">
-                  <li><b>Writing patches on an MS-50G+</b> still needs a six-effect test, a restart and a backup restore.</li>
                   <li><b>Input gain "OFF – 100"</b> (IN1 and IN2 of the amp models): on MS1959 DRIVE the lowest steps are OFF, 0, 1 and the stored value is the displayed value + 1. This was confirmed on firmware 1.40 and the builder follows it. The other amp models are assumed to work the same way and are still marked "unverified".</li>
-                  <li><b>DELAY TIME</b>: 350 ms was displayed correctly, but a stored value read as 602 ms was displayed as 620 ms (LONG, 120 BPM). The scale is probably not one step per millisecond above a certain time, so times above 350 ms may be shown wrongly until it is measured. SHORT and tempo sync also need separate checks.</li>
+                  <li><b>DELAY TIME</b> of the DELAY effect: on firmware 1.40, SHORT runs 1 … 600 ms in 1 ms steps and LONG runs 600 … 4000 ms in 10 ms steps, so the slider moves in tens above 600 ms. Stored values were read back for 350, 500 and 620 ms; times near 1000 and 4000 ms follow the same rule but have not been read back yet. The other delay effects, SHORT above 600 ms and tempo sync still need separate checks.</li>
                   <li><b>R OUT</b>: the setting was not found on the pedal itself, so the positions are still unknown.</li>
                   <li><b>Handy Guitar Lab add-ons</b>: the 24 add-on effects have no known effect ID, so the builder cannot use them.</li>
                   <li><b>PRM2 block</b>: only partly decoded on the MS-60B+; the rest of the patch data is copied from a reference export.</li>
@@ -126,14 +125,14 @@
       <a class="fs-b3" href="https://tongatron.org" target="_blank" rel="noreferrer" title="tongatron.org"><span class="fs-b3-dot" aria-hidden="true"></span>tongatron.org</a>
       <a href="https://github.com/tongatron/ZOOM-MultiStomp-Patch-Studio" target="_blank" rel="noreferrer">Source on GitHub</a>
       <a href="../privacy.html">Privacy</a>
-      <time class="gh-updated" datetime="2026-12-17T16:39Z">Last update 17 December 2026 17:39 CET</time>
+      <time class="gh-updated" datetime="2026-12-18T18:04Z">Last update 18 December 2026 19:04 CET</time>
     </footer>
 
-    <script src="pedal.js?v=20261217-1"></script>
+    <script src="pedal.js?v=20261218-1"></script>
     <script src="../fullscreen.js?v=fs41-20261117"></script>
     <script src="effects-data.js?v=fx2-20261104"></script>
     <script src="firmware-data.js?v=zoom24-20261026"></script>
-    <script src="../zptc.js?v=20261217-1"></script>
+    <script src="../zptc.js?v=20261218-1"></script>
     <script src="../to-check.js?v=zoom45-20261027"></script>
     <script src="../library-merge.js?v=zoom29-20261028"></script>
     <script src="../account.js?v=20261216-1"></script>

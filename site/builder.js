@@ -811,7 +811,10 @@ $('#chain-list').addEventListener('input', event => {
   else if (input.type === 'range') {
     value = Number(value);
     if (input.dataset.off && value < p.codec.min) { value = 'OFF'; shown = 'OFF'; }
-    else shown = p.codec.label ? p.codec.label(value) : p.codec.step < 1 ? value.toFixed(1) : value;
+    else {
+      if (p.codec.snap) { value = p.codec.snap(value); input.value = value; } // e.g. delay times above 600 ms move in tens
+      shown = p.codec.label ? p.codec.label(value) : p.codec.step < 1 ? value.toFixed(1) : value;
+    }
   }
   slot.values[name] = value;
   card.querySelector('.param-val').textContent = shown;
@@ -1599,8 +1602,10 @@ render();
   if (sharedLink) {
     try {
       const shared = PATCHLINK.decode(sharedLink.code, ZPTC.MAX_EFFECTS);
+      const linked = shared.effects.length;
       shared.effects = shared.effects.filter(e => catalog[e.index].usable);
-      if (!shared.effects.length) throw new Error('empty');
+      // A patch with no effects (an Empty memory) opens as an empty chain; a link whose effects this pedal cannot use is broken
+      if (linked && !shared.effects.length) throw new Error('no usable effect');
       const edit = readJson(PEDAL_EDIT_KEY, null);
       const fromPedal = pedalMemory && edit?.memory === pedalMemory && edit.pending;
       if (await confirmDiscard()) {
