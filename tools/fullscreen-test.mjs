@@ -794,11 +794,12 @@ try {
     await page.evaluate(() => localStorage.removeItem('ms90lp-song-plan'));
   });
 
-  await test('MS-50G+: the same layout with its own data, Pedal manager and the testing bar', async () => {
+  await test('MS-50G+: the same layout with its own data, Pedal manager and the tested tag', async () => {
     await open('ms-50g/index.html', SIZES[1]);
     assert.equal(await page.locator('.fs-menu-current').textContent(), 'MS-50G+ guitar');
     assert.deepEqual(await page.locator('.fs-nav > a').allTextContents(), ['Effects', 'Patch builder', 'Pedal manager']);
-    assert.match(await page.locator('.fs-note').textContent(), /^Testing in progress.*firmware 1\.40/);
+    assert.equal(await page.locator('.fs-note').count(), 0, 'no testing or beta bar once the pedal is tested');
+    assert.equal((await page.locator('.fs-top > .fs-fw').innerText()).trim(), 'Tested on firmware 1.40');
     assert.equal(await page.locator('#result-count').textContent(), '127 effects');
     assert.equal(await page.evaluate(() => PEDAL.id), 'ms50g');
     assert.equal(await page.locator('.fx-thumb').first().getAttribute('src'), 'assets/effects/fx-000.png');
@@ -809,7 +810,6 @@ try {
     const items = await page.locator('.fs-menu-list a').allTextContents();
     assert.deepEqual(items.map(t => t.replace(/\s+/g, ' ').trim()), MENU_ITEMS);
     assert.equal(await page.locator('.fs-menu-list .Label--success').count(), 0);
-    assert.equal(await page.locator('.fs-fw').count(), 0, 'the firmware tag of the MS-60B+ is not on the MS-50G+ pages');
     await page.keyboard.press('Escape');
 
     // the builder: six effects fit every size, and the data are kept apart from the MS-60B+ ones
@@ -887,17 +887,15 @@ try {
     assert.equal(await page.locator('.fs-status a[href="../privacy.html"]').count(), 1, 'the privacy page is the one of the site');
   });
 
-  await test('MS-50G+: Testing banner, hardware checks and feedback', async () => {
+  await test('MS-50G+: tested tag, hardware checks and feedback', async () => {
     for (const file of Object.keys(PAGES_50G)) {
       for (const size of [[800, 640], ...SIZES]) {
         await open(file, size);
-        const bar = page.locator('.fs-testing');
-        const help = bar.getByRole('link', { name: 'Help us', exact: true });
-        const write = bar.getByRole('button', { name: 'Write us', exact: true });
-        assert.equal(await help.count(), 0, file);
-        const bounds = await bar.boundingBox();
-        const action = await write.boundingBox();
-        assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width && action.y + action.height <= bounds.y + bounds.height, file);
+        const tag = page.locator('.fs-top > .fs-fw');
+        assert.equal(await tag.count(), 1, file);
+        assert.equal((await tag.innerText()).trim(), 'Tested on firmware 1.40', file);
+        assert.equal(await page.locator('.fs-note').count(), 0, file);
+        assert.equal(await tag.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth), true, `${file}: the tag is whole`);
       }
     }
     await open('ms-50g/guide.html#hardware-test', SIZES[1]);
@@ -921,10 +919,11 @@ try {
     await mkdir(outbox, { recursive: true });
     const lastNotice = async () => { const all = (await readdir(outbox)).sort(); return readFile(join(outbox, all[all.length - 1]), 'utf8'); };
     const before = (await readdir(outbox)).length;
+    await open('ms-80ir/index.html', SIZES[1]); // a beta pedal: its bar has the Write us button
     await page.getByRole('button', { name: 'Write us', exact: true }).click();
     const dialog = page.locator('dialog.report-dialog');
     assert.equal(await dialog.locator('#report-title').textContent(), 'Contact us');
-    assert.match(await dialog.locator('[data-intro]').textContent(), /MS-50G\+ test.*firmware version/);
+    assert.match(await dialog.locator('[data-intro]').textContent(), /Tell us about your MS-80IR\+/);
     assert.equal(await dialog.locator('[name="message"]').inputValue(), '', 'the message starts empty');
     assert.equal(await dialog.locator('.report-check').isVisible(), false, 'Contact us has no technical details');
     await dialog.getByRole('button', { name: 'Send', exact: true }).click();

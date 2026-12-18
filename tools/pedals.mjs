@@ -36,14 +36,9 @@ function menu(indent, current, page, atRoot) {
 }
 
 function statusBar(pedal) {
-  const intro = pedal.id === 'ms50g'
-    ? "Tell us about your MS-50G+ test. Include the firmware version, the steps you tried, what you expected and what happened. Copy any error message."
-    : `Tell us about your ${pedal.name}: what works and what does not.`;
-  const testing = pedal.status === 'Testing';
-  const notice = testing
-    ? '<b>Testing in progress.</b> USB read, backup, write and read-back confirmed for TEST A on firmware 1.40. Parameter checks continue.'
-    : '<b>Beta</b> — this pedal has not been tested on real hardware yet.';
-  return `<div class="fs-note ${testing ? 'fs-testing' : 'fs-beta'}" role="note"><p>${notice}</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
+  const intro = `Tell us about your ${pedal.name}: what works and what does not.`;
+  const notice = '<b>Beta</b> — this pedal has not been tested on real hardware yet.';
+  return `<div class="fs-note fs-beta" role="note"><p>${notice}</p><button class="btn btn-sm btn-primary" type="button" data-report="contact" data-intro="${esc(intro)}">Write us</button></div>`;
 }
 
 const targets = [
@@ -58,7 +53,7 @@ for (const { file, page, current, atRoot } of targets) {
   if (!MENU.test(before)) continue; // old-address pages and the home page have no pedal menu
   let html = before.replace(MENU, (_, indent) => menu(indent, current, page, atRoot)).replace(CURRENT, `$1${esc(label(current))}$2`);
   html = html.replace(STATUS_BAR, '');
-  if ((current.beta || (current.id === 'ms50g' && current.status === 'Testing')) && !atRoot) html = html.replace(/(\n([ \t]*)<\/header>)/, (all, _, indent) => `${all}\n${indent}${statusBar(current)}`);
+  if (current.beta && !atRoot) html = html.replace(/(\n([ \t]*)<\/header>)/, (all, _, indent) => `${all}\n${indent}${statusBar(current)}`);
   if (html === before) continue;
   if (check) problems.push(`${relative(ROOT, file)}: pedal menu or status bar out of date (run node tools/pedals.mjs)`);
   else { writeFileSync(file, html); written++; }

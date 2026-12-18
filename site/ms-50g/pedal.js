@@ -3,7 +3,8 @@ const PEDAL = {
   id: 'ms50g',
   name: 'Zoom MS-50G+',
   amp: 'Amp',
-  tested: false,
+  tested: true,
+  testedFirmware: '1.40',
   targetMask: 0x00040000, // PTCF target bit confirmed in two firmware 1.40 exports
   targetEvidence: 'hardware-export',
   // "OFF – 100" ranges show OFF, 0, 1 … 100 and are stored as 0, 1, 2 … 101 (see zptc.js; read on MS1959 DRIVE).

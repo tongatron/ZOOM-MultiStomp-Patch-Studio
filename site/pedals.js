@@ -11,7 +11,7 @@
 //           deploy/pedals.mjs or PEDALS of site/account.js
 const PEDAL_LIST = [
   { id: 'ms60b', folder: 'ms-60b', name: 'MS-60B+', kind: 'bass', status: '', beta: false },
-  { id: 'ms50g', folder: 'ms-50g', name: 'MS-50G+', kind: 'guitar', status: 'Testing', beta: false },
+  { id: 'ms50g', folder: 'ms-50g', name: 'MS-50G+', kind: 'guitar', status: '', beta: false },
   { id: 'ms70cdr', folder: 'ms-70cdr', name: 'MS-70CDR+', kind: 'spatial', status: 'Testing', beta: false },
   { id: 'ms200d', folder: 'ms-200d', name: 'MS-200D+', kind: 'drive', status: '', beta: false },
   { id: 'ms80ir', folder: 'ms-80ir', name: 'MS-80IR+', kind: 'amp', status: 'Beta', beta: true, sync: false },
